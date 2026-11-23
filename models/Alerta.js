@@ -47,4 +47,5 @@ const alertaSchema = new mongoose.Schema(
     }
 );
 
-export default mongoose.model('Alerta', alertaSchema);
+import { wrapModelForDemo } from '../services/demoSessionStore.js';
+export default wrapModelForDemo(mongoose.model('Alerta', alertaSchema), 'Alerta');

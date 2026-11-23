@@ -63,4 +63,5 @@ usuarioSchema.methods.compararPassword = async function (passwordIngresada) {
     return await bcrypt.compare(passwordIngresada, this.password);
 };
 
-export default mongoose.model('Usuario', usuarioSchema);
+import { wrapModelForDemo } from '../services/demoSessionStore.js';
+export default wrapModelForDemo(mongoose.model('Usuario', usuarioSchema), 'Usuario');

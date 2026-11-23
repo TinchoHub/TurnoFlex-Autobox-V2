@@ -37,4 +37,5 @@ const vehiculoSchema = new mongoose.Schema(
         timestamps: true                           
     }
 );
-export default mongoose.model('Vehiculo', vehiculoSchema);
+import { wrapModelForDemo } from '../services/demoSessionStore.js';
+export default wrapModelForDemo(mongoose.model('Vehiculo', vehiculoSchema), 'Vehiculo');

@@ -47,4 +47,5 @@ const clienteSchema = new mongoose.Schema(
         timestamps: true
     }
 );
-export default mongoose.model('Cliente', clienteSchema);
+import { wrapModelForDemo } from '../services/demoSessionStore.js';
+export default wrapModelForDemo(mongoose.model('Cliente', clienteSchema), 'Cliente');

@@ -1,0 +1,111 @@
+extends layout
+
+block contenido
+  section.page-header
+    div
+      span.page-kicker Acceso Instantáneo Multi-Usuario · Sin Base de Datos
+      h1 Código QR · Modo Demo Interactivo
+      p Escaneá el código con la cámara de cualquier celular o compartí el enlace para que varias personas prueben el sistema al mismo tiempo como "Usuario Demo".
+
+    .actions(style="margin-top:0; display:flex; gap:10px; flex-wrap:wrap;")
+      a.btn.btn--primary(href="/demo") ▶ Entrar ahora en Modo Demo
+      if !usuario
+        a.btn.btn--secondary(href="/login") Ir al Login tradicional
+
+  .tf-grid.tf-grid--2
+    //- Columna izquierda: Tarjeta con el Código QR escaneable
+    .tf-card.tf-qr-card
+      .tf-card__header
+        div
+          span.tf-badge.tf-badge--ok Escaneable por múltiples personas
+          h3(style="margin-top:6px;") Escaneá para iniciar como "Usuario Demo"
+        span.tf-badge.tf-badge--warn Saltea el Login
+
+      .tf-qr-box#qrSvgContainer
+        | !{svgQr}
+
+      .tf-qr-url-box
+        span.tf-qr-url-label Enlace codificado en el QR:
+        code#qrUrlText= urlDemo
+
+      .actions(style="margin-top:14px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap;")
+        button.btn.btn--primary.btn--small#btnCopiarUrlDemo(type="button" data-url=urlDemo)
+          | Copiar enlace Demo
+        a.btn.btn--secondary.btn--small(
+          href=`/qr-demo.svg?url=${encodeURIComponent(urlDemo)}`
+          download="QR_TurnoFlex_AutoBox_Demo.svg"
+        )
+          | Descargar QR (.svg)
+        a.btn.btn--secondary.btn--small(href="/demo")
+          | Probar en este navegador
+
+    //- Columna derecha: Configuración de URL (LAN / Dominio) y Explicación
+    .tf-card
+      .tf-card__header
+        div
+          h3 ¿Cómo funciona el Modo Demo por QR?
+          p Sandbox individual en memoria por cada visitante
+
+      ul.tf-rules-list(style="margin-bottom:18px;")
+        li
+          strong 1. Ingreso directo sin usuario ni contraseña:
+          |  Al escanear el código QR (que apunta a 
+          code(style="color:#ff8c42;") /demo
+          |  o 
+          code(style="color:#ff8c42;") /?demo=1
+          | ), la aplicación omite la pantalla de login e inicia sesión automáticamente como 
+          strong "Usuario Demo"
+          | .
+        li
+          strong 2. Múltiples personas en simultáneo:
+          |  Cada celular o navegador que escanea el QR recibe un identificador de sesión único en su cookie (
+          code(style="color:#ff8c42;") demoSid
+          | ) con su propia copia independiente de clientes, vehículos, turnos y packs.
+        li
+          strong 3. No modifica MongoDB Atlas:
+          |  Todas las altas, bajas, reservas, cancelaciones o congelamientos que realice el Usuario Demo se guardan únicamente en la memoria de su sesión temporal.
+        li
+          strong 4. Limpieza automática al salir:
+          |  Cuando el visitante presiona 
+          strong "Salir de Demo"
+          |  (o tras expirar la sesión), sus datos temporales se destruyen por completo sin dejar rastro en la base de datos.
+
+      form.tf-filters-bar(action="/qr-demo" method="GET" style="width:100% !important; margin-top:12px !important;")
+        .tf-filter-item(style="flex:1; min-width:220px;")
+          label(for="inputUrlQr") Personalizar URL del QR (IP de red Wi-Fi, Vercel o túnel):
+          input#inputUrlQr(
+            type="url"
+            name="url"
+            value=urlDemo
+            placeholder="https://tu-dominio.com/demo o http://192.168.1.X:3000/demo"
+            required
+          )
+        button.btn.btn--primary.btn--small(type="submit") Actualizar QR
+
+      if ipsLan && ipsLan.length
+        div(style="margin-top:14px;")
+          span(style="font-size:0.78rem; color:var(--gray); display:block; margin-bottom:6px;")
+            | IPs de red local detectadas (para escanear desde celulares en la misma red Wi-Fi):
+          .actions(style="margin-top:0; display:flex; gap:8px; flex-wrap:wrap;")
+            each ip in ipsLan
+              - const candidateUrl = `http://${ip}:${puerto}/demo`
+              a.btn.btn--secondary.btn--small(href=`/qr-demo?url=${encodeURIComponent(candidateUrl)}`)= candidateUrl
+            a.btn.btn--secondary.btn--small(href=`/qr-demo?url=${encodeURIComponent(hostActual)}`)= hostActual
+
+  script.
+    (function () {
+      const btnCopiar = document.getElementById('btnCopiarUrlDemo');
+      if (btnCopiar) {
+        btnCopiar.addEventListener('click', async () => {
+          const url = btnCopiar.getAttribute('data-url');
+          try {
+            await navigator.clipboard.writeText(url);
+            const original = btnCopiar.textContent;
+            btnCopiar.textContent = '✓ ¡Enlace copiado!';
+            setTimeout(() => { btnCopiar.textContent = original; }, 2200);
+          } catch {
+            prompt('Copiá este enlace de acceso Demo:', url);
+          }
+        });
+      }
+    })();

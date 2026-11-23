@@ -13,6 +13,7 @@ import usuarioRoutes from './routes/usuarioRoutes.js';
 import conectarDB from './config/db.js';
 import errorHandler from './middlewares/errorHandler.js';
 import { protegerApi, obtenerPermisosPorRol } from './middlewares/authMiddleware.js';
+import { ejecutarEnContextoDemo, obtenerSesionDemo } from './services/demoSessionStore.js';
 
 import clientesRutas from './routes/clientesRoutes.js';
 import vehiculosRutas from './routes/vehiculosRoutes.js';
@@ -40,16 +41,6 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
 
-// Garantiza la conexión a MongoDB antes de atender cada request (se reutiliza si ya existe)
-app.use(async (req, res, next) => {
-    try {
-        await conectarDB();
-        next();
-    } catch (error) {
-        next(error);
-    }
-});
-
 // 5. Inyectar 'io' en cada petición para poder emitir eventos desde los controladores
 app.use((req, res, next) => {
     req.io = io;
@@ -57,15 +48,52 @@ app.use((req, res, next) => {
     next();
 });
 
-// Middleware global de usuario para Pug
+// Middleware global de usuario y Modo Demo (aislado por sesión en memoria)
 app.use(async (req, res, next) => {
+    // Si cualquier enlace entra con ?demo=1 (ej. desde un código QR), activar el Modo Demo automáticamente
+    if (req.query?.demo === '1' && !req.path.startsWith('/demo')) {
+        const rolParam = req.query.rol ? `?rol=${encodeURIComponent(req.query.rol)}` : '';
+        return res.redirect(`/demo${rolParam}`);
+    }
+
     const token = req.cookies?.token;
     res.locals.usuario = null;
     res.locals.permisos = null;
+    res.locals.esDemo = false;
 
     if (token) {
         try {
             const payload = jwt.verify(token, process.env.JWT_SECRET);
+
+            // Caso 1: Sesión en Modo Demo (no toca MongoDB, opera en memoria aislada por demoSid)
+            if (payload.esDemo && payload.demoSid) {
+                const sesion = obtenerSesionDemo(payload.demoSid, payload.id);
+                const rolActual = sesion.rolVista || payload.rol || 'admin';
+                const usuarioDemo = {
+                    _id: payload.id,
+                    username: 'usuario_demo',
+                    nombre: 'Usuario Demo',
+                    rol: rolActual,
+                    sucursalId: 'norte',
+                    mecanicoId: 'm1',
+                    activo: true,
+                    esDemo: true,
+                    demoSid: payload.demoSid
+                };
+
+                req.usuario = usuarioDemo;
+                res.locals.usuario = usuarioDemo;
+                res.locals.esDemo = true;
+                res.locals.permisos = obtenerPermisosPorRol(usuarioDemo.rol);
+
+                return ejecutarEnContextoDemo(
+                    { esDemo: true, demoSid: payload.demoSid },
+                    () => next()
+                );
+            }
+
+            // Caso 2: Sesión estándar contra MongoDB
+            await conectarDB();
             const usuario = await Usuario.findById(payload.id).select('-password');
             if (usuario && usuario.activo) {
                 req.usuario = usuario;
@@ -78,7 +106,19 @@ app.use(async (req, res, next) => {
             res.clearCookie('token');
         }
     }
-    next();
+
+    // Rutas que no requieren conexión a MongoDB (inicio de demo, QR y healthcheck)
+    const rutasSinDB = ['/demo', '/qr-demo', '/qr-demo.svg', '/health'];
+    if (rutasSinDB.some((r) => req.path.startsWith(r))) {
+        return next();
+    }
+
+    try {
+        await conectarDB();
+        next();
+    } catch (error) {
+        next(error);
+    }
 });
 
 // Eventos básicos de conexión de WebSocket

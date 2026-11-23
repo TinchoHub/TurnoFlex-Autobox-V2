@@ -105,4 +105,5 @@ turnoSchema.index(
   { unique: true, partialFilterExpression: { activo: true } }
 );
 
-export default mongoose.model('Turno', turnoSchema);
+import { wrapModelForDemo } from '../services/demoSessionStore.js';
+export default wrapModelForDemo(mongoose.model('Turno', turnoSchema), 'Turno');

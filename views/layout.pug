@@ -120,13 +120,21 @@ html(lang="es")
                 line(x1="12" y1="17" x2="12.01" y2="17")
               span Ayuda / FAQ
 
+          a(href="/qr-demo")
+            svg.nav-icon(viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2")
+              rect(x="3" y="3" width="7" height="7")
+              rect(x="14" y="3" width="7" height="7")
+              rect(x="3" y="14" width="7" height="7")
+              path(d="M14 14h3v3h-3zM18 18h3v3h-3zM18 14h3M14 18v3")
+            span Código QR Demo
+
           if usuario
             a(href="/logout")
               svg.nav-icon(viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2")
                 path(d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4")
                 polyline(points="16 17 21 12 16 7")
                 line(x1="21" y1="12" x2="9" y2="12")
-              span Cerrar sesión
+              span= usuario.esDemo ? 'Salir de Demo' : 'Cerrar sesión'
           else
             a(href="/login")
               svg.nav-icon(viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2")
@@ -138,13 +146,41 @@ html(lang="es")
         .sidebar__footer
           if usuario
             - const etiquetasRol = { admin: 'Administrador', operador: 'Operador', recepcion: 'Recepción', mecanico: 'Mecánico', coordinador: 'Jefe de taller', gerencia: 'Gerencia general', cliente: 'Cliente' }
-            p= etiquetasRol[usuario.rol] || 'Sesión activa'
-            strong= usuario.nombre
+            if usuario.esDemo
+              p(style="color:#ff8c42; font-weight:700;") MODO DEMO · #{etiquetasRol[usuario.rol] || usuario.rol}
+              strong Usuario Demo
+            else
+              p= etiquetasRol[usuario.rol] || 'Sesión activa'
+              strong= usuario.nombre
           else
             p Tu vehículo
             strong EN BUENAS MANOS
 
       .contenido
+        if usuario && usuario.esDemo
+          .tf-demo-banner
+            .tf-demo-banner__info
+              span.tf-badge.tf-badge--warn MODO DEMO · SESIÓN TEMPORAL
+              span
+                | Conectado como 
+                strong(style="color:#fff;") Usuario Demo
+                | . Tus cambios se guardan sólo en tu sesión local y se descartan al salir (no modifica MongoDB).
+            .tf-demo-banner__actions
+              form.tf-demo-role-form(action="/demo/rol" method="POST")
+                label(for="selectDemoRol") Vista de rol:
+                select#selectDemoRol(name="rol" onchange="this.form.submit()")
+                  option(value="admin" selected=(usuario.rol === 'admin')) Admin (Todo habilitado)
+                  option(value="gerencia" selected=(usuario.rol === 'gerencia')) Gerencia
+                  option(value="coordinador" selected=(usuario.rol === 'coordinador')) Coordinador
+                  option(value="recepcion" selected=(usuario.rol === 'recepcion')) Recepción
+                  option(value="mecanico" selected=(usuario.rol === 'mecanico')) Mecánico
+                  option(value="cliente" selected=(usuario.rol === 'cliente')) Cliente
+                  option(value="operador" selected=(usuario.rol === 'operador')) Operador
+              form(action="/demo/reset" method="POST" style="margin:0; padding:0; background:none; border:none; width:auto;")
+                button.btn.btn--secondary.btn--small(type="submit" title="Restaurar datos iniciales de tu sesión demo") Reiniciar mi Demo
+              a.btn.btn--secondary.btn--small(href="/qr-demo") Ver QR
+              a.btn.btn--danger.btn--small(href="/logout") Salir de Demo
+
         block contenido
 
     // ==========================================

@@ -45,4 +45,5 @@ const congelamientoSchema = new mongoose.Schema(
     }
 );
 
-export default mongoose.model('Congelamiento', congelamientoSchema);
+import { wrapModelForDemo } from '../services/demoSessionStore.js';
+export default wrapModelForDemo(mongoose.model('Congelamiento', congelamientoSchema), 'Congelamiento');

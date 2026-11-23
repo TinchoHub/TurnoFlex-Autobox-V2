@@ -35,4 +35,5 @@ const excepcionSchema = new mongoose.Schema(
     }
 );
 
-export default mongoose.model('Excepcion', excepcionSchema);
+import { wrapModelForDemo } from '../services/demoSessionStore.js';
+export default wrapModelForDemo(mongoose.model('Excepcion', excepcionSchema), 'Excepcion');

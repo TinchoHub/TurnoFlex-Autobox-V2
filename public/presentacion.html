@@ -1,0 +1,1855 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Presentación Interactiva · TurnoFlex AutoBox</title>
+  <style>
+    :root {
+      --bg-dark: #060e16;
+      --bg-panel: rgba(14, 26, 38, 0.94);
+      --bg-card: rgba(18, 33, 48, 0.92);
+      --bg-soft: rgba(9, 18, 28, 0.85);
+      --orange: #ff6b18;
+      --orange-soft: #ff8c42;
+      --cyan: #4cc3d9;
+      --green: #22c55e;
+      --amber: #f59e0b;
+      --red: #ef4444;
+      --white: #f8fafc;
+      --gray-light: #cbd5e1;
+      --gray: #94a3b8;
+      --border: rgba(255, 255, 255, 0.11);
+      --border-orange: rgba(255, 107, 24, 0.55);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 12% 15%, rgba(255, 107, 24, 0.14), transparent 32%),
+        radial-gradient(circle at 88% 82%, rgba(76, 195, 217, 0.11), transparent 34%),
+        linear-gradient(160deg, #040a10 0%, #091521 55%, #060e16 100%);
+      color: var(--white);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* ==========================================
+       VIEW TRANSITIONS & REDUCED MOTION
+       ========================================== */
+    #sceneStage {
+      view-transition-name: scene-stage;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      ::view-transition-group(*),
+      ::view-transition-old(*),
+      ::view-transition-new(*) {
+        animation: none !important;
+      }
+    }
+
+    /* ==========================================
+       BARRA SUPERIOR DE CONTROL DE PRESENTACIÓN
+       ========================================== */
+    .tour-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(6, 14, 22, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .tour-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .tour-brand__badge {
+      background: linear-gradient(135deg, var(--orange), #e05306);
+      color: #071019;
+      font-weight: 800;
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      padding: 5px 10px;
+      border-radius: 7px;
+      text-transform: uppercase;
+    }
+
+    .tour-brand__title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--white);
+    }
+
+    .tour-brand__sub {
+      font-size: 0.8rem;
+      color: var(--gray);
+    }
+
+    .tour-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .tour-btn {
+      padding: 8px 14px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: rgba(18, 33, 48, 0.9);
+      color: var(--white);
+      font-size: 0.84rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      text-decoration: none;
+      transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+    }
+
+    .tour-btn:hover {
+      border-color: var(--border-orange);
+      background: rgba(255, 107, 24, 0.14);
+    }
+
+    .tour-btn--primary {
+      background: linear-gradient(135deg, var(--orange), #e8560a);
+      border-color: var(--orange);
+      color: #071019;
+      font-weight: 700;
+    }
+
+    .tour-btn--primary:hover {
+      background: linear-gradient(135deg, var(--orange-soft), var(--orange));
+      color: #071019;
+    }
+
+    .tour-btn--active {
+      border-color: var(--cyan);
+      color: var(--cyan);
+      background: rgba(76, 195, 217, 0.12);
+    }
+
+    /* Barra de pasos / escenas */
+    .tour-stepper {
+      background: rgba(9, 19, 30, 0.9);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+    }
+
+    .tour-step-pill {
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(16, 29, 42, 0.85);
+      color: var(--gray-light);
+      font-size: 0.79rem;
+      font-weight: 600;
+      font-family: inherit;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    }
+
+    .tour-step-pill:hover {
+      border-color: var(--border-orange);
+      color: var(--white);
+    }
+
+    .tour-step-pill.is-current {
+      background: linear-gradient(135deg, var(--orange), #e8560a);
+      border-color: var(--orange);
+      color: #071019;
+      font-weight: 800;
+    }
+
+    .tour-progress-track {
+      height: 3px;
+      background: rgba(255, 255, 255, 0.07);
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .tour-progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--orange), var(--cyan));
+      width: 10%;
+      transition: width 0.35s ease;
+    }
+
+    /* ==========================================
+       ESCENARIO PRINCIPAL (SIMULADOR + ANOTACIONES)
+       ========================================== */
+    .tour-workspace {
+      flex: 1;
+      max-width: 1440px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 22px 24px 36px;
+      display: grid;
+      grid-template-columns: 1fr 390px;
+      gap: 22px;
+      align-items: start;
+    }
+
+    body.hide-annotations .tour-workspace {
+      grid-template-columns: 1fr;
+    }
+
+    body.hide-annotations .annotations-panel,
+    body.hide-annotations .hotspot-pin {
+      display: none !important;
+    }
+
+    /* Ventana simulada de la aplicación AutoBox */
+    .app-simulator {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      min-height: 620px;
+    }
+
+    .browser-chrome {
+      background: rgba(5, 12, 19, 0.96);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .browser-dots {
+      display: flex;
+      gap: 7px;
+    }
+
+    .browser-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+    }
+
+    .browser-dot--r { background: #ef4444; }
+    .browser-dot--y { background: #f59e0b; }
+    .browser-dot--g { background: #22c55e; }
+
+    .browser-url {
+      flex: 1;
+      background: rgba(16, 29, 42, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 5px 12px;
+      font-family: Consolas, monospace;
+      font-size: 0.8rem;
+      color: var(--gray-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .browser-url__host {
+      color: var(--gray);
+    }
+
+    .browser-url__path {
+      color: var(--orange-soft);
+      font-weight: 700;
+    }
+
+    .browser-role-indicator {
+      font-size: 0.76rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 107, 24, 0.16);
+      border: 1px solid var(--border-orange);
+      color: var(--orange-soft);
+      font-weight: 700;
+    }
+
+    /* Layout interno simulado: Sidebar + Contenido */
+    .sim-body {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 215px 1fr;
+      min-height: 560px;
+    }
+
+    .sim-sidebar {
+      background: linear-gradient(180deg, #07111b 0%, #050c14 100%);
+      border-right: 1px solid var(--border);
+      padding: 18px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .sim-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 8px 16px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+
+    .sim-logo__mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--orange), #d94e06);
+      color: #071019;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+    }
+
+    .sim-logo__text strong {
+      display: block;
+      font-size: 0.96rem;
+      letter-spacing: 0.03em;
+      color: var(--white);
+    }
+
+    .sim-logo__text span {
+      font-size: 0.72rem;
+      color: var(--orange-soft);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .sim-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .sim-nav-item {
+      padding: 8px 11px;
+      border-radius: 9px;
+      font-size: 0.82rem;
+      color: var(--gray-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .sim-nav-item:hover {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--white);
+    }
+
+    .sim-nav-item.is-active {
+      background: rgba(255, 107, 24, 0.16);
+      border-color: var(--border-orange);
+      color: var(--orange-soft);
+      font-weight: 700;
+    }
+
+    .sim-nav-item.is-restricted {
+      opacity: 0.32;
+      text-decoration: line-through;
+      cursor: not-allowed;
+    }
+
+    .sim-user-box {
+      margin-top: 16px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(17, 30, 44, 0.85);
+      border: 1px solid var(--border);
+      font-size: 0.78rem;
+    }
+
+    .sim-user-box span {
+      display: block;
+      color: var(--gray);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+    }
+
+    .sim-user-box strong {
+      color: var(--white);
+      font-size: 0.84rem;
+    }
+
+    /* Lienzo de la escena activa */
+    .sim-main {
+      padding: 22px 24px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .sim-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sim-kicker {
+      display: inline-block;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--orange-soft);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .sim-title {
+      font-size: 1.38rem;
+      font-weight: 800;
+      color: var(--white);
+      outline: none;
+    }
+
+    .sim-subtitle {
+      font-size: 0.88rem;
+      color: var(--gray-light);
+      margin-top: 4px;
+      line-height: 1.45;
+    }
+
+    /* Componentes UI simulados dentro de cada escena */
+    .sim-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .sim-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .sim-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .sim-card {
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 15px 16px;
+      transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .sim-card.is-highlighted {
+      border-color: var(--orange);
+      box-shadow: 0 0 0 2px rgba(255, 107, 24, 0.28), 0 12px 28px rgba(0, 0, 0, 0.4);
+    }
+
+    .sim-card h4 {
+      font-size: 0.94rem;
+      color: var(--white);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .sim-card p {
+      font-size: 0.83rem;
+      color: var(--gray-light);
+      line-height: 1.45;
+    }
+
+    .sim-kpi-val {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--orange-soft);
+      margin: 6px 0 2px;
+    }
+
+    .sim-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.73rem;
+      font-weight: 700;
+    }
+
+    .sim-badge--ok {
+      background: rgba(34, 197, 94, 0.16);
+      color: #4ade80;
+      border: 1px solid rgba(34, 197, 94, 0.35);
+    }
+
+    .sim-badge--warn {
+      background: rgba(245, 158, 11, 0.16);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+
+    .sim-badge--danger {
+      background: rgba(239, 68, 68, 0.16);
+      color: #f87171;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+    }
+
+    .sim-badge--info {
+      background: rgba(76, 195, 217, 0.16);
+      color: #7dd3fc;
+      border: 1px solid rgba(76, 195, 217, 0.35);
+    }
+
+    .sim-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.81rem;
+      margin-top: 8px;
+    }
+
+    .sim-table th {
+      text-align: left;
+      padding: 8px 10px;
+      background: rgba(7, 15, 24, 0.85);
+      color: var(--gray);
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 0.72rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sim-table td {
+      padding: 9px 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      color: var(--gray-light);
+    }
+
+    .sim-progress {
+      height: 9px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 8px 0;
+    }
+
+    .sim-progress__bar {
+      height: 100%;
+      background: linear-gradient(90deg, var(--orange), #fb923c);
+      border-radius: 999px;
+    }
+
+    .sim-progress__bar--danger {
+      background: linear-gradient(90deg, #ef4444, #f97316);
+    }
+
+    /* Pines numerados de anotación (Hotspots) */
+    .hotspot-pin {
+      position: absolute;
+      top: -10px;
+      right: -10px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--orange), #d94e06);
+      color: #071019;
+      font-weight: 900;
+      font-size: 0.82rem;
+      border: 2px solid var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(255, 107, 24, 0.55);
+      z-index: 10;
+      transition: transform 0.18s ease;
+    }
+
+    .hotspot-pin:hover,
+    .hotspot-pin.is-active {
+      transform: scale(1.16);
+      background: var(--cyan);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .hotspot-pin {
+        animation: hotspotPulse 2.2s infinite ease-in-out;
+      }
+    }
+
+    @keyframes hotspotPulse {
+      0%, 100% {
+        box-shadow: 0 0 0 0 rgba(255, 107, 24, 0.65);
+      }
+      50% {
+        box-shadow: 0 0 0 8px rgba(255, 107, 24, 0);
+      }
+    }
+
+    /* ==========================================
+       PANEL LATERAL DE RECUADROS Y ANOTACIONES
+       ========================================== */
+    .annotations-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .annotations-header {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-orange);
+      border-radius: 14px;
+      padding: 15px 18px;
+    }
+
+    .annotations-header span {
+      font-size: 0.73rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--orange-soft);
+      font-weight: 800;
+    }
+
+    .annotations-header h3 {
+      font-size: 1.05rem;
+      color: var(--white);
+      margin-top: 3px;
+    }
+
+    .annotations-header p {
+      font-size: 0.82rem;
+      color: var(--gray-light);
+      margin-top: 4px;
+      line-height: 1.45;
+    }
+
+    .annotation-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .annotation-box {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--orange);
+      border-radius: 12px;
+      padding: 14px 16px;
+      cursor: pointer;
+      transition: border-color 0.18s ease, transform 0.18s ease, background-color 0.18s ease;
+    }
+
+    .annotation-box:hover,
+    .annotation-box.is-active {
+      border-color: var(--cyan);
+      border-left-color: var(--cyan);
+      background: rgba(20, 38, 56, 0.96);
+      transform: translateX(-3px);
+    }
+
+    .annotation-box__head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .annotation-box__num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--orange);
+      color: #071019;
+      font-weight: 900;
+      font-size: 0.78rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .annotation-box.is-active .annotation-box__num {
+      background: var(--cyan);
+    }
+
+    .annotation-box__title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--white);
+    }
+
+    .annotation-box__tag {
+      margin-left: auto;
+      font-size: 0.7rem;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--gray-light);
+    }
+
+    .annotation-box__desc {
+      font-size: 0.83rem;
+      color: var(--gray-light);
+      line-height: 1.52;
+    }
+
+    /* Botones interactivos de demostración dentro de las escenas */
+    .demo-pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 10px;
+    }
+
+    .demo-pill {
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: rgba(7, 16, 25, 0.85);
+      color: var(--gray-light);
+      font-size: 0.78rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .demo-pill:hover {
+      border-color: var(--orange);
+      color: var(--white);
+    }
+
+    .demo-pill.is-selected {
+      background: rgba(255, 107, 24, 0.2);
+      border-color: var(--orange);
+      color: var(--orange-soft);
+    }
+
+    @media (max-width: 1120px) {
+      .tour-workspace {
+        grid-template-columns: 1fr;
+      }
+      .sim-body {
+        grid-template-columns: 1fr;
+      }
+      .sim-sidebar {
+        display: none;
+      }
+      .sim-grid-2,
+      .sim-grid-3,
+      .sim-grid-4 {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- BARRA SUPERIOR DE LA PRESENTACIÓN -->
+  <header class="tour-topbar">
+    <div class="tour-brand">
+      <span class="tour-brand__badge">Recorrido Guiado</span>
+      <div>
+        <div class="tour-brand__title">TurnoFlex · AutoBox — Presentación Interactiva del Sistema</div>
+        <div class="tour-brand__sub">Explorá los 10 módulos operativos y hacé clic en los recuadros numerados para inspeccionar cada regla de negocio</div>
+      </div>
+    </div>
+
+    <div class="tour-controls">
+      <button type="button" class="tour-btn" id="btnPrevScene" title="Escena anterior (Flecha Izquierda)">
+        ◀ Anterior
+      </button>
+      <button type="button" class="tour-btn tour-btn--primary" id="btnNextScene" title="Siguiente escena (Flecha Derecha)">
+        Siguiente ▶
+      </button>
+      <button type="button" class="tour-btn" id="btnAutoPlay">
+        ▶ Reproducir recorrido
+      </button>
+      <button type="button" class="tour-btn" id="btnToggleAnnotations">
+        Ocultar anotaciones
+      </button>
+      <a href="/" class="tour-btn" title="Abrir aplicación real">
+        Ir a la App ↗
+      </a>
+    </div>
+  </header>
+
+  <!-- SELECTOR DE LAS 10 ESCENAS -->
+  <nav class="tour-stepper" id="sceneStepper" aria-label="Escenas de la presentación"></nav>
+  <div class="tour-progress-track">
+    <div class="tour-progress-fill" id="tourProgressBar"></div>
+  </div>
+
+  <!-- ÁREA PRINCIPAL: SIMULADOR + PANEL DE ANOTACIONES -->
+  <main class="tour-workspace">
+    <!-- Simulador de la Interfaz de AutoBox -->
+    <section class="app-simulator" aria-label="Vista simulada de la aplicación">
+      <div class="browser-chrome">
+        <div class="browser-dots">
+          <span class="browser-dot browser-dot--r"></span>
+          <span class="browser-dot browser-dot--y"></span>
+          <span class="browser-dot browser-dot--g"></span>
+        </div>
+        <div class="browser-url">
+          <span><span class="browser-url__host">https://autobox-turnoflex.app</span><span class="browser-url__path" id="simUrlPath">/login</span></span>
+          <span style="font-size: 0.73rem; color: #4ade80;">● MongoDB Atlas Conectado</span>
+        </div>
+        <span class="browser-role-indicator" id="simRoleBadge">Rol: Administrador</span>
+      </div>
+
+      <div class="sim-body">
+        <!-- Barra lateral simulada -->
+        <aside class="sim-sidebar">
+          <div>
+            <div class="sim-logo">
+              <div class="sim-logo__mark">AB</div>
+              <div class="sim-logo__text">
+                <strong>AUTOBOX</strong>
+                <span>TurnoFlex</span>
+              </div>
+            </div>
+            <div class="sim-nav" id="simSidebarNav"></div>
+          </div>
+
+          <div class="sim-user-box">
+            <span id="simUserRoleLabel">Administrador</span>
+            <strong id="simUserNameLabel">Administrador AutoBox</strong>
+          </div>
+        </aside>
+
+        <!-- Contenido dinámico de la escena -->
+        <div class="sim-main" id="sceneStage"></div>
+      </div>
+    </section>
+
+    <!-- Panel Lateral de Recuadros / Anotaciones Explicativas -->
+    <aside class="annotations-panel" aria-label="Anotaciones de funcionalidades">
+      <div class="annotations-header">
+        <span id="annotSceneCounter">ESCENA 1 DE 10</span>
+        <h3 id="annotSceneTitle">Autenticación y Roles (RBAC)</h3>
+        <p>Pasá el cursor o hacé clic sobre cada recuadro (o sobre los pines numerados en la pantalla) para resaltar el componente explicado.</p>
+      </div>
+
+      <div class="annotation-list" id="annotationList"></div>
+    </aside>
+  </main>
+
+  <script>
+    const NAV_ITEMS = [
+      { id: 'inicio', label: 'Inicio', path: '/', sceneIndex: 1, roles: ['admin', 'operador', 'cliente', 'recepcion', 'coordinador', 'gerencia'] },
+      { id: 'clientes', label: 'Clientes', path: '/clientes', sceneIndex: 2, roles: ['admin', 'operador', 'recepcion', 'coordinador', 'gerencia'] },
+      { id: 'vehiculos', label: 'Vehículos', path: '/vehiculos', sceneIndex: 2, roles: ['admin', 'operador', 'cliente', 'recepcion', 'coordinador', 'gerencia'] },
+      { id: 'turnos', label: 'Turnos', path: '/turnos/nuevo', sceneIndex: 3, roles: ['admin', 'operador', 'cliente', 'recepcion', 'coordinador', 'gerencia'] },
+      { id: 'packs', label: 'Packs y créditos', path: '/packs', sceneIndex: 4, roles: ['admin', 'cliente', 'coordinador', 'gerencia'] },
+      { id: 'recepcion', label: 'Recepción', path: '/recepcion', sceneIndex: 5, roles: ['admin', 'operador', 'recepcion', 'coordinador', 'gerencia'] },
+      { id: 'taller', label: 'Taller', path: '/taller', sceneIndex: 6, roles: ['admin', 'operador', 'mecanico', 'coordinador'] },
+      { id: 'coordinacion', label: 'Coordinación', path: '/coordinacion', sceneIndex: 7, roles: ['admin', 'coordinador', 'gerencia'] },
+      { id: 'liquidaciones', label: 'Liquidaciones', path: '/liquidaciones', sceneIndex: 7, roles: ['admin', 'coordinador', 'gerencia'] },
+      { id: 'dashboard', label: 'Dashboard', path: '/dashboard', sceneIndex: 8, roles: ['admin', 'recepcion', 'coordinador', 'gerencia'] },
+      { id: 'auditoria', label: 'Auditoría', path: '/auditoria', sceneIndex: 8, roles: ['admin', 'coordinador', 'gerencia'] },
+      { id: 'usuarios', label: 'Usuarios', path: '/usuarios', sceneIndex: 0, roles: ['admin'] },
+      { id: 'ayuda', label: 'Ayuda / FAQ', path: '/ayuda', sceneIndex: 9, roles: ['admin', 'operador', 'cliente', 'recepcion', 'mecanico', 'coordinador', 'gerencia'] }
+    ];
+
+    const ROLES_INFO = {
+      admin: { nombre: 'Administrador AutoBox', etiqueta: 'Administrador', destino: '/ (Acceso total + Gestión de Usuarios)' },
+      gerencia: { nombre: 'Elena Varela', etiqueta: 'Gerencia General', destino: '/dashboard (KPIs, Recaudación y Auditoría)' },
+      coordinador: { nombre: 'Jorge Palacios', etiqueta: 'Coordinador Norte', destino: '/coordinacion (Bandejas de Aprobación y Taller)' },
+      recepcion: { nombre: 'Lucía Benítez', etiqueta: 'Recepción Norte', destino: '/recepcion (Mostrador, Check-in y Agenda)' },
+      mecanico: { nombre: 'Diego Rivas (m1)', etiqueta: 'Mecánico Taller', destino: '/taller (Sólo Mis Trabajos y Excepciones)' },
+      cliente: { nombre: 'Ana Gómez', etiqueta: 'Cliente / Flota', destino: '/ (Mis Vehículos, Mis Turnos y Packs Flota 10)' },
+      operador: { nombre: 'Operador AutoBox', etiqueta: 'Operador', destino: '/ (Operación diaria de Clientes, Turnos y Taller)' }
+    };
+
+    let currentRoleDemo = 'admin';
+
+    const SCENES = [
+      {
+        id: 'login-rbac',
+        shortTitle: '1. Login y Roles',
+        title: 'Autenticación JWT y Control de Roles (RBAC)',
+        kicker: 'Seguridad & Perfiles Operativos',
+        subtitle: 'Cada usuario inicia sesión con su perfil y el sistema adapta el menú lateral, los permisos y la pantalla de aterrizaje.',
+        urlPath: '/login → Redirección por Rol',
+        activeNav: 'usuarios',
+        role: 'admin',
+        annotations: [
+          {
+            num: 1,
+            title: 'Autenticación Segura con JWT + MongoDB Atlas',
+            tag: 'Seguridad',
+            desc: 'Las contraseñas se almacenan encriptadas con bcryptjs en MongoDB Atlas y la sesión viaja en una cookie HttpOnly firmada con JWT.'
+          },
+          {
+            num: 2,
+            title: '7 Perfiles con Redirección Inteligente',
+            tag: 'RBAC',
+            desc: 'Hacé clic en cualquiera de los 7 roles del simulador: observarás cómo la barra lateral tacha automáticamente los módulos restringidos para ese perfil.'
+          },
+          {
+            num: 3,
+            title: 'Gestión de Usuarios Exclusiva para Admin',
+            tag: 'Administración',
+            desc: 'Sólo el rol "admin" puede acceder a /usuarios para dar de alta nuevas cuentas, asignar sucursal o mecánico vinculado y activar/desactivar usuarios.'
+          }
+        ],
+        renderHTML: () => {
+          const rInfo = ROLES_INFO[currentRoleDemo];
+          return `
+            <div class="sim-grid-2">
+              <div class="sim-card" data-hotspot="1">
+                <button type="button" class="hotspot-pin" data-pin="1">1</button>
+                <h4>
+                  <span>Inicio de Sesión Corporativo</span>
+                  <span class="sim-badge sim-badge--ok">JWT HttpOnly</span>
+                </h4>
+                <p>Validación contra colección <strong>usuarios</strong> en MongoDB Atlas (<code style="color:#ff8c42;">cluster0.puyfwl0.mongodb.net/autobox</code>).</p>
+                <div style="margin-top:12px; padding:11px; border-radius:9px; background:rgba(5,12,20,0.85); border:1px solid var(--border);">
+                  <div style="font-size:0.76rem; color:var(--gray);">USUARIO ACTIVO EN SIMULADOR</div>
+                  <div style="font-size:1rem; font-weight:800; color:var(--white); margin-top:2px;">${rInfo.nombre} (<span style="color:var(--orange-soft);">${currentRoleDemo}</span>)</div>
+                  <div style="font-size:0.79rem; color:#4ade80; margin-top:4px;">➔ Redirección automática al loguear: <strong>${rInfo.destino}</strong></div>
+                </div>
+              </div>
+
+              <div class="sim-card" data-hotspot="2">
+                <button type="button" class="hotspot-pin" data-pin="2">2</button>
+                <h4>
+                  <span>Probá en vivo el Filtro de Roles</span>
+                  <span class="sim-badge sim-badge--info">Interactivo</span>
+                </h4>
+                <p>Seleccioná un rol para ver qué módulos se habilitan o restringen en la barra lateral izquierda:</p>
+                <div class="demo-pill-group">
+                  ${Object.keys(ROLES_INFO).map(r => `
+                    <button type="button" class="demo-pill ${r === currentRoleDemo ? 'is-selected' : ''}" onclick="window.cambiarRolSimulado('${r}')">
+                      ${r.toUpperCase()}
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+
+            <div class="sim-card" data-hotspot="3">
+              <button type="button" class="hotspot-pin" data-pin="3">3</button>
+              <h4>
+                <span>Matriz de Cuentas Precargadas (Contraseña: admin123)</span>
+                <span class="sim-badge sim-badge--warn">Exclusivo Admin (/usuarios)</span>
+              </h4>
+              <table class="sim-table">
+                <thead>
+                  <tr>
+                    <th>Usuario</th>
+                    <th>Rol</th>
+                    <th>Responsable / Alcance</th>
+                    <th>Vista Inicial</th>
+                    <th>Ve Recaudación ($)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>admin</strong></td><td>admin</td><td>Administrador General</td><td>/</td><td><span class="sim-badge sim-badge--ok">Sí</span></td></tr>
+                  <tr><td><strong>gerencia</strong></td><td>gerencia</td><td>Elena Varela (Gerencia)</td><td>/dashboard</td><td><span class="sim-badge sim-badge--ok">Sí</span></td></tr>
+                  <tr><td><strong>coordinador</strong></td><td>coordinador</td><td>Jorge Palacios (Sucursal Norte)</td><td>/coordinacion</td><td><span class="sim-badge sim-badge--ok">Sí</span></td></tr>
+                  <tr><td><strong>recepcion</strong></td><td>recepcion</td><td>Lucía Benítez (Mostrador Norte)</td><td>/recepcion</td><td><span class="sim-badge sim-badge--danger">Oculto</span></td></tr>
+                  <tr><td><strong>mecanico</strong></td><td>mecanico</td><td>Diego Rivas (Mecánico m1 · Norte)</td><td>/taller</td><td><span class="sim-badge sim-badge--danger">Sin acceso</span></td></tr>
+                  <tr><td><strong>cliente</strong></td><td>cliente</td><td>Ana Gómez (Cliente / Flota)</td><td>/</td><td><span class="sim-badge sim-badge--danger">Sin acceso</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          `;
+        }
+      },
+      {
+        id: 'inicio-catalogos',
+        shortTitle: '2. Inicio y Sucursales',
+        title: 'Panel de Inicio, Red de Sucursales y Boxes',
+        kicker: 'Infraestructura Multisucursal',
+        subtitle: 'Vista general de indicadores activos y configuración física de las 3 sucursales, 6 boxes y 8 servicios estandarizados.',
+        urlPath: '/',
+        activeNav: 'inicio',
+        role: 'admin',
+        annotations: [
+          {
+            num: 1,
+            title: 'Resumen Operativo en Tiempo Real',
+            tag: 'KPIs Rápidos',
+            desc: 'El panel principal contabiliza clientes activos, parque automotor registrado, turnos en agenda y Packs Flota 10 vigentes.'
+          },
+          {
+            num: 2,
+            title: '3 Sucursales y Boxes con/sin Elevador Hidráulico',
+            tag: 'Infraestructura',
+            desc: 'Cada sucursal cuenta con boxes específicos. El atributo "hasLift" determina si un box puede recibir servicios pesados que requieren elevador.'
+          },
+          {
+            num: 3,
+            title: 'Plantel de 6 Mecánicos Especializados',
+            tag: 'Recursos Humanos',
+            desc: 'Cada profesional está asignado a una sucursal, tiene su franja horaria propia (ej. 08 a 17 h) y especialidades técnicas definidas.'
+          }
+        ],
+        renderHTML: () => `
+          <div class="sim-grid-4" data-hotspot="1" style="position:relative;">
+            <button type="button" class="hotspot-pin" data-pin="1">1</button>
+            <div class="sim-card"><h4>Clientes Activos</h4><div class="sim-kpi-val">12</div><p>Particulares y Flotas</p></div>
+            <div class="sim-card"><h4>Vehículos</h4><div class="sim-kpi-val">18</div><p>Dominios verificados</p></div>
+            <div class="sim-card"><h4>Turnos Activos</h4><div class="sim-kpi-val">24</div><p>En 3 sucursales</p></div>
+            <div class="sim-card"><h4>Packs Flota 10</h4><div class="sim-kpi-val">4</div><p>Créditos prepagos</p></div>
+          </div>
+
+          <div class="sim-grid-3" data-hotspot="2" style="position:relative;">
+            <button type="button" class="hotspot-pin" data-pin="2">2</button>
+            <div class="sim-card">
+              <h4><span>AutoBox Norte</span><span class="sim-badge sim-badge--info">Vicente López</span></h4>
+              <p>Av. Maipú 2400 · GBA Norte</p>
+              <div style="margin-top:8px; font-size:0.79rem; color:var(--gray-light);">
+                • <strong>Box 1 · Elevador</strong> (Con elevador)<br/>
+                • <strong>Box 2 · Rápido</strong> (Sin elevador)
+              </div>
+            </div>
+            <div class="sim-card">
+              <h4><span>AutoBox Oeste</span><span class="sim-badge sim-badge--info">Morón</span></h4>
+              <p>Rivadavia 18500 · GBA Oeste</p>
+              <div style="margin-top:8px; font-size:0.79rem; color:var(--gray-light);">
+                • <strong>Box 1 · Elevador</strong> (Con elevador)<br/>
+                • <strong>Box 2 · Diagnóstico</strong> (Sin elevador)
+              </div>
+            </div>
+            <div class="sim-card">
+              <h4><span>AutoBox CABA</span><span class="sim-badge sim-badge--info">San Cristóbal</span></h4>
+              <p>Av. San Juan 2150 · CABA</p>
+              <div style="margin-top:8px; font-size:0.79rem; color:var(--gray-light);">
+                • <strong>Box 1 · Elevador</strong> (Con elevador)<br/>
+                • <strong>Box 2 · Elevador</strong> (Con elevador)
+              </div>
+            </div>
+          </div>
+
+          <div class="sim-card" data-hotspot="3">
+            <button type="button" class="hotspot-pin" data-pin="3">3</button>
+            <h4><span>Dotación Técnica y Especialidades por Sucursal</span><span class="sim-badge sim-badge--ok">Comisión 35%</span></h4>
+            <table class="sim-table">
+              <thead>
+                <tr><th>Mecánico</th><th>Sucursal</th><th>Horario</th><th>Especialidades Habilitadas</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Diego Rivas (m1)</strong></td><td>AutoBox Norte</td><td>08:00 a 17:00</td><td>Mantenimiento preventivo, Cambio de aceite y filtros</td></tr>
+                <tr><td><strong>Sofía Lang (m2)</strong></td><td>AutoBox Norte</td><td>08:00 a 17:00</td><td>Frenos, Suspensión</td></tr>
+                <tr><td><strong>Pablo Núñez (m3)</strong></td><td>AutoBox Oeste</td><td>08:00 a 17:00</td><td>Alineación y balanceo, Baterías</td></tr>
+                <tr><td><strong>Carla Méndez (m4)</strong></td><td>AutoBox Oeste</td><td>09:00 a 18:00</td><td>Diagnóstico automotor, Revisión general</td></tr>
+                <tr><td><strong>Iván Costa (m5)</strong></td><td>AutoBox CABA</td><td>08:00 a 17:00</td><td>Mantenimiento preventivo, Frenos</td></tr>
+                <tr><td><strong>Laura Pérez (m6)</strong></td><td>AutoBox CABA</td><td>08:00 a 16:00</td><td>Cambio de aceite y filtros, Revisión general</td></tr>
+              </tbody>
+            </table>
+          </div>
+        `
+      },
+      {
+        id: 'clientes-vehiculos',
+        shortTitle: '3. Clientes y Vehículos',
+        title: 'Gestión de Clientes (Particulares y Flotas) y Parque Automotor',
+        kicker: 'Base de Datos de Titulares y Unidades',
+        subtitle: 'Registro diferenciado de clientes individuales y empresas con flota corporativa, vinculado a cada patente e historial técnico.',
+        urlPath: '/clientes & /vehiculos',
+        activeNav: 'clientes',
+        role: 'recepcion',
+        annotations: [
+          {
+            num: 1,
+            title: 'Tipología de Cliente: Particular vs. Flota Corporativa',
+            tag: 'Clientes',
+            desc: 'Permite clasificar clientes como "particular" o "flota" (registrando razón social, ej. Logística Sur S.A.), habilitando la gestión multi-vehículo.'
+          },
+          {
+            num: 2,
+            title: 'Normalización de Patentes y Reactivación Inteligente',
+            tag: 'Vehículos',
+            desc: 'El dominio se almacena normalizado en mayúsculas sin espacios (ej. AE401FL). Si una patente dada de baja vuelve a registrarse, se reactiva sin duplicar registros.'
+          },
+          {
+            num: 3,
+            title: 'Ficha Integral 360° e Historial por Unidad',
+            tag: 'Trazabilidad',
+            desc: 'Desde la ficha del cliente o del vehículo se consultan todas las unidades asociadas, packs contratados y órdenes de trabajo históricas.'
+          }
+        ],
+        renderHTML: () => `
+          <div class="sim-grid-2">
+            <div class="sim-card" data-hotspot="1">
+              <button type="button" class="hotspot-pin" data-pin="1">1</button>
+              <h4><span>Cartera de Clientes (/clientes)</span><span class="sim-badge sim-badge--info">Baja Lógica</span></h4>
+              <table class="sim-table">
+                <thead>
+                  <tr><th>Cliente</th><th>Tipo</th><th>Empresa / Flota</th><th>Contacto</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>Martín Pereyra</strong></td><td><span class="sim-badge sim-badge--warn">Flota</span></td><td>Logística Sur S.A.</td><td>11-5432-1100</td></tr>
+                  <tr><td><strong>Ana Gómez</strong></td><td><span class="sim-badge sim-badge--info">Particular</span></td><td>—</td><td>11-4120-8899</td></tr>
+                  <tr><td><strong>Roberto Silva</strong></td><td><span class="sim-badge sim-badge--warn">Flota</span></td><td>Expreso Norte SRL</td><td>11-6001-3344</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="sim-card" data-hotspot="2">
+              <button type="button" class="hotspot-pin" data-pin="2">2</button>
+              <h4><span>Parque Automotor (/vehiculos)</span><span class="sim-badge sim-badge--ok">Patente Única</span></h4>
+              <table class="sim-table">
+                <thead>
+                  <tr><th>Patente</th><th>Vehículo</th><th>Año</th><th>Titular</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>AE401FL</strong></td><td>Toyota Hilux SRX</td><td>2022</td><td>Martín Pereyra (Flota)</td></tr>
+                  <tr><td><strong>AF992KL</strong></td><td>Renault Kangoo Express</td><td>2023</td><td>Martín Pereyra (Flota)</td></tr>
+                  <tr><td><strong>AD715GH</strong></td><td>Volkswagen Polo Track</td><td>2021</td><td>Ana Gómez</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="sim-card" data-hotspot="3">
+            <button type="button" class="hotspot-pin" data-pin="3">3</button>
+            <h4><span>Vista de Ficha de Detalle (/clientes/:id y /vehiculos/:id)</span><span class="sim-badge sim-badge--info">Vista 360°</span></h4>
+            <p>Al ingresar a <strong>Martín Pereyra (Logística Sur S.A.)</strong>, el operador visualiza en una sola pantalla sus 2 utilitarios registrados, su <strong>Pack Flota 10 activo (PK-101)</strong> con 7 créditos disponibles y el historial cronológico de mantenimientos preventivos realizados en cada sucursal.</p>
+          </div>
+        `
+      },
+      {
+        id: 'motor-turnos',
+        shortTitle: '4. Motor de Turnos',
+        title: 'Motor Determinístico de Disponibilidad y Reserva de Turnos',
+        kicker: 'Asignación Inteligente de Recursos',
+        subtitle: 'Cálculo automático de slots libres cada 30 minutos cruzando especialidad del mecánico, requerimiento de elevador y ausencia de solapamientos.',
+        urlPath: '/turnos/nuevo',
+        activeNav: 'turnos',
+        role: 'recepcion',
+        annotations: [
+          {
+            num: 1,
+            title: 'Cruce Simultáneo de 4 Restricciones Técnicas',
+            tag: 'Algoritmo',
+            desc: 'Al elegir Sucursal + Servicio + Fecha, el motor filtra: (1) mecánicos de esa sede con la especialidad, (2) dentro de su horario laboral, (3) box con elevador si el servicio lo exige, y (4) sin choques horarios.'
+          },
+          {
+            num: 2,
+            title: '3 Modalidades de Pago (Seña, Total o Pack Flota 10)',
+            tag: 'Pagos',
+            desc: 'Si el servicio es elegible y el cliente posee un Pack Flota 10 vigente con saldo, permite abonar descontando 1 crédito del pack ($ 0 a pagar en mostrador).'
+          },
+          {
+            num: 3,
+            title: 'Regla de Cancelación Tardía (< 24 Horas)',
+            tag: 'Regla Crítica',
+            desc: 'Cancelar con menos de 24 h de anticipación cambia el estado a "Cancelación tardía" y marca automáticamente "Seña Perdida" o retiene el crédito del Pack sin reintegro.'
+          }
+        ],
+        renderHTML: () => `
+          <div class="sim-card" data-hotspot="1">
+            <button type="button" class="hotspot-pin" data-pin="1">1</button>
+            <h4><span>Asistente de Reserva · Selección de Slot Disponible</span><span class="sim-badge sim-badge--ok">Validación en Vivo</span></h4>
+            <p>Parámetros seleccionados: <strong>Sucursal AutoBox Norte</strong> · Servicio: <strong>Mantenimiento preventivo (90 min · Requiere Elevador)</strong> · Fecha: <strong>2026-09-02</strong></p>
+            <div class="sim-grid-3" style="margin-top:10px;">
+              <div style="padding:10px; border-radius:9px; border:1px solid var(--orange); background:rgba(255,107,24,0.16);">
+                <strong style="color:var(--orange-soft); display:block;">09:00 - 10:30 ✓ Seleccionado</strong>
+                <span style="font-size:0.76rem; color:var(--white);">Mecánico: Diego Rivas (m1)</span><br/>
+                <span style="font-size:0.75rem; color:#4ade80;">Box 1 · Elevador (Apto elevador)</span>
+              </div>
+              <div style="padding:10px; border-radius:9px; border:1px solid var(--border); background:rgba(7,15,24,0.85);">
+                <strong style="color:var(--white); display:block;">11:00 - 12:30 Disponible</strong>
+                <span style="font-size:0.76rem; color:var(--gray-light);">Mecánico: Diego Rivas (m1)</span><br/>
+                <span style="font-size:0.75rem; color:var(--gray);">Box 1 · Elevador</span>
+              </div>
+              <div style="padding:10px; border-radius:9px; border:1px dashed rgba(239,68,68,0.45); background:rgba(45,14,18,0.45); opacity:0.75;">
+                <strong style="color:#f87171; display:block;">Box 2 · Rápido (Excluido)</strong>
+                <span style="font-size:0.75rem; color:#fca5a5;">Descartado automáticamente por el motor porque el servicio exige elevador hidráulico.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="sim-grid-2">
+            <div class="sim-card" data-hotspot="2">
+              <button type="button" class="hotspot-pin" data-pin="2">2</button>
+              <h4><span>Modalidades de Pago Habilitadas</span><span class="sim-badge sim-badge--info">Arancel $ 70.000</span></h4>
+              <div style="display:flex; flex-direction:column; gap:7px; margin-top:8px; font-size:0.81rem;">
+                <div style="padding:8px 10px; border-radius:8px; background:rgba(7,15,24,0.8); border:1px solid var(--border);">
+                  ○ <strong>Seña mínima:</strong> Abona <strong>$ 12.000</strong> para confirmar la reserva.
+                </div>
+                <div style="padding:8px 10px; border-radius:8px; background:rgba(7,15,24,0.8); border:1px solid var(--border);">
+                  ○ <strong>Pago total:</strong> Abona <strong>$ 70.000</strong> (100% cubierto).
+                </div>
+                <div style="padding:8px 10px; border-radius:8px; background:rgba(34,197,94,0.14); border:1px solid rgba(34,197,94,0.4);">
+                  ● <strong>Crédito Pack Flota 10 (PK-101):</strong> Descuenta 1 crédito (Quedan 6/10).
+                </div>
+              </div>
+            </div>
+
+            <div class="sim-card" data-hotspot="3">
+              <button type="button" class="hotspot-pin" data-pin="3">3</button>
+              <h4><span>Política de Cancelación (Ventana 24 h)</span><span class="sim-badge sim-badge--danger">Protección Agenda</span></h4>
+              <p style="margin-top:6px;">
+                • <strong>Cancelación &gt; 24 h antes:</strong> Sin cargo. Si usó Pack Flota 10, el crédito se devuelve automáticamente al pack.<br/><br/>
+                • <strong>Cancelación &lt; 24 h o No-Show:</strong> Pasa a <span class="sim-badge sim-badge--danger">Cancelación tardía</span>, marca <code style="color:#f87171;">seniaPerdida: true</code> o consume el crédito del pack sin devolución.
+              </p>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 'packs-flota',
+        shortTitle: '5. Packs Flota 10',
+        title: 'Packs Flota 10, Vigencia Anual y Regla del 80%',
+        kicker: 'Fidelización & Créditos Prepagos',
+        subtitle: 'Paquetes de 10 servicios de mantenimiento ($ 380.000) con control automático de consumo, expiración y congelamiento temporal.',
+        urlPath: '/packs',
+        activeNav: 'packs',
+        role: 'coordinador',
+        annotations: [
+          {
+            num: 1,
+            title: 'Control de Saldo Dinámico y Vigencia (365 Días)',
+            tag: 'Packs',
+            desc: 'El saldo de créditos se calcula en tiempo real descontando los turnos activos o completados asociados al pack (y los perdidos por cancelación tardía / no-show).'
+          },
+          {
+            num: 2,
+            title: 'Solicitud de Congelamiento (< 80% de Uso)',
+            tag: 'Habilitado',
+            desc: 'Cuando el cliente ha consumido menos de 8 créditos (ej. 3 de 10 = 30%), puede solicitar pausar el pack entre 7 y 60 días indicando el motivo.'
+          },
+          {
+            num: 3,
+            title: 'Bloqueo Automático al Alcanzar el 80% de Consumo',
+            tag: 'Regla del 80%',
+            desc: 'Si el pack alcanza 8 o más créditos consumidos (≥ 80%), el motor bloquea tanto en la interfaz como en la API cualquier intento de congelamiento.'
+          }
+        ],
+        renderHTML: () => `
+          <div class="sim-grid-2">
+            <div class="sim-card" data-hotspot="1">
+              <button type="button" class="hotspot-pin" data-pin="1">1</button>
+              <h4>
+                <span>Pack PK-101 · Logística Sur S.A.</span>
+                <span class="sim-badge sim-badge--ok">Activo · 30% usado</span>
+              </h4>
+              <p>Compra: 2026-06-01 · Vencimiento: <strong>2027-06-01</strong> · Precio: $ 380.000</p>
+              <div class="sim-progress"><div class="sim-progress__bar" style="width:30%;"></div></div>
+              <div style="display:flex; justify-content:space-between; font-size:0.8rem; color:var(--gray-light);">
+                <span>Usados: <strong>3 créditos</strong></span>
+                <span>Disponibles: <strong style="color:#4ade80;">7 de 10</strong></span>
+              </div>
+
+              <div data-hotspot="2" style="position:relative; margin-top:14px; padding:11px; border-radius:9px; background:rgba(7,15,24,0.85); border:1px solid var(--border);">
+                <button type="button" class="hotspot-pin" data-pin="2">2</button>
+                <div style="font-size:0.78rem; font-weight:700; color:var(--orange-soft); margin-bottom:4px;">✓ Apto para Solicitar Congelamiento (&lt; 80%)</div>
+                <p style="font-size:0.77rem;">Días solicitados: <strong>15 días</strong> · Motivo: <em>"Parada técnica de flota en depósito"</em> ➔ Envía solicitud a Coordinación.</p>
+              </div>
+            </div>
+
+            <div class="sim-card" data-hotspot="3">
+              <button type="button" class="hotspot-pin" data-pin="3">3</button>
+              <h4>
+                <span>Pack PK-102 · Expreso Norte SRL</span>
+                <span class="sim-badge sim-badge--warn">Activo · 80% usado</span>
+              </h4>
+              <p>Compra: 2026-03-10 · Vencimiento: <strong>2027-03-10</strong> · Precio: $ 380.000</p>
+              <div class="sim-progress"><div class="sim-progress__bar sim-progress__bar--danger" style="width:80%;"></div></div>
+              <div style="display:flex; justify-content:space-between; font-size:0.8rem; color:var(--gray-light);">
+                <span>Usados: <strong style="color:#f87171;">8 créditos (80%)</strong></span>
+                <span>Disponibles: <strong>2 de 10</strong></span>
+              </div>
+
+              <div style="margin-top:14px; padding:11px; border-radius:9px; background:rgba(45,14,18,0.65); border:1px solid rgba(239,68,68,0.45);">
+                <div style="font-size:0.78rem; font-weight:700; color:#f87171; margin-bottom:4px;">🔒 Congelamiento Bloqueado por Regla del 80%</div>
+                <p style="font-size:0.77rem; color:#fecaca;">El pack ya alcanzó el 80% de utilización (8/10 créditos). Además, genera alerta automática de saldo bajo (≤ 2 créditos).</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="sim-card">
+            <h4><span>Servicios Elegibles para Canje con Pack Flota 10</span><span class="sim-badge sim-badge--info">4 Servicios Incluidos</span></h4>
+            <p>Los créditos de un Pack Flota 10 pueden utilizarse en cualquier sucursal para: <strong>Cambio de aceite y filtros</strong> (60 min), <strong>Revisión general</strong> (90 min), <strong>Alineación y balanceo</strong> (60 min) y <strong>Mantenimiento preventivo</strong> (90 min).</p>
+          </div>
+        `
+      },
+      {
+        id: 'recepcion-mostrador',
+        shortTitle: '6. Recepción',
+        title: 'Operación en Sucursal: Recepción y Check-In de Vehículos',
+        kicker: 'Atención en Mostrador',
+        subtitle: 'Control de arribos del día, confirmación de señas, ingreso de unidades a box (Check-In) y marcación de ausencias (No-show).',
+        urlPath: '/recepcion',
+        activeNav: 'recepcion',
+        role: 'recepcion',
+        annotations: [
+          {
+            num: 1,
+            title: 'Filtros Operativos por Sucursal y Estado',
+            tag: 'Mostrador',
+            desc: 'El personal de recepción visualiza los turnos del día filtrados por su sucursal (ej. AutoBox Norte), identificando rápidamente patente, cliente, box y mecánico.'
+          },
+          {
+            num: 2,
+            title: 'Check-In Instantáneo (Confirmado ➔ En Atención)',
+            tag: 'Flujo de Box',
+            desc: 'Cuando el cliente entrega las llaves en mostrador, un clic en "Check-in → En atención" registra el ingreso al box y habilita la orden en la pantalla del mecánico.'
+          },
+          {
+            num: 3,
+            title: 'Marcación de Ausencia (No-Show) con Retención',
+            tag: 'Ausentismo',
+            desc: 'Si el cliente no asistió, el botón "No-show" cierra el turno como ausente, retiene automáticamente la seña o el crédito del Pack y alimenta el KPI de ausentismo.'
+          }
+        ],
+        renderHTML: () => `
+          <div class="sim-card" data-hotspot="1">
+            <button type="button" class="hotspot-pin" data-pin="1">1</button>
+            <h4><span>Bandeja de Recepción · Sucursal AutoBox Norte</span><span class="sim-badge sim-badge--info">Mostrador en Vivo</span></h4>
+            <table class="sim-table">
+              <thead>
+                <tr>
+                  <th>Código</th>
+                  <th>Hora</th>
+                  <th>Cliente / Patente</th>
+                  <th>Servicio / Box / Mecánico</th>
+                  <th>Pago</th>
+                  <th>Estado</th>
+                  <th>Acciones de Mostrador</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-hotspot="2" style="position:relative;">
+                  <td><strong>TF-1001</strong></td>
+                  <td>09:00</td>
+                  <td>Martín Pereyra<br/><small style="color:var(--orange-soft);">AE401FL · Hilux</small></td>
+                  <td>Mantenimiento preventivo<br/><small>Box 1 · Elevador · Diego Rivas</small></td>
+                  <td>Pack PK-101</td>
+                  <td><span class="sim-badge sim-badge--ok">Confirmado</span></td>
+                  <td>
+                    <span class="sim-badge sim-badge--warn" style="cursor:pointer;">Check-in → En atención</span>
+                  </td>
+                </tr>
+                <tr data-hotspot="3" style="position:relative;">
+                  <td><strong>TF-1002</strong></td>
+                  <td>10:30</td>
+                  <td>Ana Gómez<br/><small style="color:var(--orange-soft);">AD715GH · VW Polo</small></td>
+                  <td>Frenos<br/><small>Box 1 · Elevador · Sofía Lang</small></td>
+                  <td>Seña $ 15.000</td>
+                  <td><span class="sim-badge sim-badge--ok">Confirmado</span></td>
+                  <td>
+                    <span class="sim-badge sim-badge--danger" style="cursor:pointer;">Marcar No-show</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="sim-grid-2">
+            <div class="sim-card" data-hotspot="2">
+              <button type="button" class="hotspot-pin" data-pin="2">2</button>
+              <h4><span>Efecto del Check-In</span><span class="sim-badge sim-badge--ok">Sincronizado con Taller</span></h4>
+              <p>Al presionar <strong>Check-in → En atención</strong> sobre el turno <strong>TF-1001</strong>, el vehículo pasa a ocupar oficialmente el <strong>Box 1 · Elevador</strong> y se registra el evento en la bitácora de Auditoría con el usuario de recepción.</p>
+            </div>
+            <div class="sim-card" data-hotspot="3">
+              <button type="button" class="hotspot-pin" data-pin="3">3</button>
+              <h4><span>Efecto de Marcar No-Show</span><span class="sim-badge sim-badge--danger">Penalidad Automática</span></h4>
+              <p>Si el turno <strong>TF-1002</strong> se marca como <strong>No-show</strong>, el sistema marca <code style="color:#f87171;">seniaPerdida: true</code> (reteniendo los $ 15.000 de seña) o consume el crédito del pack correspondiente.</p>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 'taller-mecanicos',
+        shortTitle: '7. Taller Mecánico',
+        title: 'Operación en Taller: Vista Exclusiva para Mecánicos',
+        kicker: 'Ejecución Técnica en Box',
+        subtitle: 'Los mecánicos aterrizan directamente en /taller, donde gestionan sus órdenes asignadas y reportan desvíos técnicos a Coordinación.',
+        urlPath: '/taller',
+        activeNav: 'taller',
+        role: 'mecanico',
+        annotations: [
+          {
+            num: 1,
+            title: 'Aislamiento Operativo del Rol Mecánico',
+            tag: 'Seguridad RBAC',
+            desc: 'Cuando inicia sesión el usuario "mecanico" (Diego Rivas · m1), sólo ve "Mis trabajos" (/taller) y "Ayuda / FAQ". No tiene acceso a Clientes, Dashboard ni Finanzas.'
+          },
+          {
+            num: 2,
+            title: 'Cierre de Orden y Generación de Comisión',
+            tag: 'Liquidación',
+            desc: 'Al finalizar la reparación y presionar "Completar trabajo", el turno pasa a estado "Completado" y acredita automáticamente el 35% de comisión al mecánico.'
+          },
+          {
+            num: 3,
+            title: 'Reporte de Excepción / Desvío Horario en Box',
+            tag: 'Desvíos',
+            desc: 'Si surge una complicación mecánica (ej. bulón gripado), el técnico solicita minutos extra desde su misma tarjeta. El pedido viaja a la bandeja del Coordinador.'
+          }
+        ],
+        renderHTML: () => `
+          <div class="sim-card" data-hotspot="1">
+            <button type="button" class="hotspot-pin" data-pin="1">1</button>
+            <h4>
+              <span>Mis Trabajos Asignados · Mecánico: Diego Rivas (m1 · AutoBox Norte)</span>
+              <span class="sim-badge sim-badge--info">Filtro Automático por Mecánico</span>
+            </h4>
+            <p>Especialidades: <strong>Mantenimiento preventivo, Cambio de aceite y filtros</strong> · Horario: 08:00 a 17:00</p>
+          </div>
+
+          <div class="sim-grid-2">
+            <div class="sim-card" data-hotspot="2">
+              <button type="button" class="hotspot-pin" data-pin="2">2</button>
+              <h4>
+                <span>Orden TF-1001 · Toyota Hilux (AE401FL)</span>
+                <span class="sim-badge sim-badge--warn">En atención</span>
+              </h4>
+              <p><strong>Servicio:</strong> Mantenimiento preventivo (90 min)<br/><strong>Ubicación:</strong> Box 1 · Elevador · 09:00 a 10:30</p>
+              <div style="margin-top:12px; display:flex; gap:8px;">
+                <span class="sim-badge sim-badge--ok" style="padding:7px 12px; cursor:pointer;">✓ Completar trabajo (Acredita 35% comisión)</span>
+              </div>
+            </div>
+
+            <div class="sim-card" data-hotspot="3">
+              <button type="button" class="hotspot-pin" data-pin="3">3</button>
+              <h4>
+                <span>Solicitar Excepción Operativa al Coordinador</span>
+                <span class="sim-badge sim-badge--danger">Imprevisto en Box</span>
+              </h4>
+              <p>Permite informar una demora técnica sin salir del box:</p>
+              <div style="margin-top:8px; padding:10px; border-radius:8px; background:rgba(7,15,24,0.85); border:1px solid var(--border); font-size:0.79rem;">
+                <div><strong>Turno:</strong> TF-1001 · <strong>Minutos extra solicitados:</strong> +30 min</div>
+                <div style="margin-top:4px; color:var(--gray-light);"><strong>Motivo técnico:</strong> <em>"Filtro de combustible obstruido y soporte gripado; requiere purgado adicional."</em></div>
+                <div style="margin-top:8px; color:var(--orange-soft); font-weight:700;">➔ Se envía como Pendiente a /coordinacion</div>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 'coordinacion-liquidaciones',
+        shortTitle: '8. Coordinación y Pagos',
+        title: 'Mesa de Coordinación y Liquidación de Comisiones (35%)',
+        kicker: 'Supervisión & Honorarios Técnicos',
+        subtitle: 'Resolución de congelamientos de packs y desvíos horarios de taller, junto con el cálculo automático de comisiones por mecánico.',
+        urlPath: '/coordinacion & /liquidaciones',
+        activeNav: 'coordinacion',
+        role: 'coordinador',
+        annotations: [
+          {
+            num: 1,
+            title: 'Aprobación de Congelamientos con Extensión de Vigencia',
+            tag: 'Coordinación',
+            desc: 'Cuando el Coordinador aprueba un congelamiento de Pack Flota 10, el sistema suma automáticamente los días aprobados a la fecha de vencimiento del pack.'
+          },
+          {
+            num: 2,
+            title: 'Aprobación de Excepciones de Taller',
+            tag: 'Desvíos',
+            desc: 'Al aprobar la excepción reportada por un mecánico, el turno extiende su duración en minutos y recalcula su hora de finalización, dejando registro en Auditoría.'
+          },
+          {
+            num: 3,
+            title: 'Liquidación Automática de Comisiones (35%)',
+            tag: 'Liquidaciones',
+            desc: 'En /liquidaciones se consolidan todos los turnos en estado "Completado" por período, calculando el 35% de comisión para cada mecánico sobre el precio del servicio.'
+          }
+        ],
+        renderHTML: () => `
+          <div class="sim-grid-2">
+            <div class="sim-card" data-hotspot="1">
+              <button type="button" class="hotspot-pin" data-pin="1">1</button>
+              <h4><span>Bandeja 1: Congelamientos de Packs</span><span class="sim-badge sim-badge--warn">1 Pendiente</span></h4>
+              <div style="padding:10px; border-radius:9px; background:rgba(7,15,24,0.85); border:1px solid var(--border); font-size:0.8rem; margin-top:6px;">
+                <div><strong>Pack PK-101</strong> · Logística Sur S.A. · Solicita: <strong>15 días</strong></div>
+                <div style="color:var(--gray-light); margin:4px 0;">Motivo: <em>"Parada técnica de flota"</em> (Uso actual: 30% &lt; 80%)</div>
+                <div style="display:flex; gap:8px; margin-top:8px;">
+                  <span class="sim-badge sim-badge--ok">✓ Aprobar (+15 días al vencimiento)</span>
+                  <span class="sim-badge sim-badge--danger">✕ Rechazar</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="sim-card" data-hotspot="2">
+              <button type="button" class="hotspot-pin" data-pin="2">2</button>
+              <h4><span>Bandeja 2: Excepciones Operativas de Taller</span><span class="sim-badge sim-badge--warn">1 Pendiente</span></h4>
+              <div style="padding:10px; border-radius:9px; background:rgba(7,15,24,0.85); border:1px solid var(--border); font-size:0.8rem; margin-top:6px;">
+                <div><strong>Turno TF-1001</strong> · Diego Rivas (m1) · Solicita: <strong>+30 min</strong></div>
+                <div style="color:var(--gray-light); margin:4px 0;">Motivo: <em>"Soporte gripado; requiere purgado adicional en Box 1"</em></div>
+                <div style="display:flex; gap:8px; margin-top:8px;">
+                  <span class="sim-badge sim-badge--ok">✓ Aprobar (Extiende turno a 120 min)</span>
+                  <span class="sim-badge sim-badge--danger">✕ Rechazar</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="sim-card" data-hotspot="3">
+            <button type="button" class="hotspot-pin" data-pin="3">3</button>
+            <h4><span>Tablero de Liquidaciones Técnicas (/liquidaciones)</span><span class="sim-badge sim-badge--ok">Comisión Oficial 35%</span></h4>
+            <table class="sim-table">
+              <thead>
+                <tr><th>Mecánico</th><th>Sucursal</th><th>Trabajos Completados</th><th>Facturación Bruta</th><th>Alícuota</th><th>Neto a Liquidar</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Diego Rivas (m1)</strong></td><td>AutoBox Norte</td><td>3 órdenes</td><td>$ 185.000</td><td>35%</td><td><strong style="color:#4ade80;">$ 64.750</strong></td></tr>
+                <tr><td><strong>Sofía Lang (m2)</strong></td><td>AutoBox Norte</td><td>2 órdenes</td><td>$ 198.000</td><td>35%</td><td><strong style="color:#4ade80;">$ 69.300</strong></td></tr>
+                <tr><td><strong>Iván Costa (m5)</strong></td><td>AutoBox CABA</td><td>2 órdenes</td><td>$ 158.000</td><td>35%</td><td><strong style="color:#4ade80;">$ 55.300</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+        `
+      },
+      {
+        id: 'dashboard-auditoria',
+        shortTitle: '9. Dashboard y Auditoría',
+        title: 'Dashboard Gerencial, Alertas Automáticas y Auditoría Inmutable',
+        kicker: 'Inteligencia de Negocio & Trazabilidad',
+        subtitle: 'Monitoreo de KPIs operativos y financieros por sucursal, barrido de alertas de packs y bitácora inmutable de eventos.',
+        urlPath: '/dashboard & /auditoria',
+        activeNav: 'dashboard',
+        role: 'gerencia',
+        annotations: [
+          {
+            num: 1,
+            title: 'KPIs Operativos y Protección de Recaudación',
+            tag: 'Dashboard',
+            desc: 'Calcula tasa de No-show, utilización de Packs y ocupación por sede. Los montos de recaudación ($) sólo se exhiben a Admin, Gerencia y Coordinador.'
+          },
+          {
+            num: 2,
+            title: 'Motor de Barrido de Alertas de Packs',
+            tag: 'Alertas',
+            desc: 'Con un clic en "Ejecutar barrido de alertas", el sistema detecta packs próximos a vencer (≤ 30 días) o con saldo crítico (≤ 2 créditos disponibles).'
+          },
+          {
+            num: 3,
+            title: 'Bitácora de Auditoría y Restauración de Semilla Demo',
+            tag: 'Trazabilidad',
+            desc: 'Cada acción crítica queda grabada con fecha, actor y rol. Incluye además el botón "Restaurar semilla demo" para reiniciar los datos de prueba en 1 segundo.'
+          }
+        ],
+        renderHTML: () => `
+          <div class="sim-grid-4" data-hotspot="1" style="position:relative;">
+            <button type="button" class="hotspot-pin" data-pin="1">1</button>
+            <div class="sim-card"><h4>Tasa de No-Show</h4><div class="sim-kpi-val">12.5%</div><p>Señas retenidas: 2</p></div>
+            <div class="sim-card"><h4>Uso de Packs</h4><div class="sim-kpi-val">42.8%</div><p>Turnos con crédito</p></div>
+            <div class="sim-card"><h4>Ingresos Turnos</h4><div class="sim-kpi-val">$ 412.000</div><p>Señas + Pagos totales</p></div>
+            <div class="sim-card"><h4>Venta de Packs</h4><div class="sim-kpi-val">$ 760.000</div><p>Recaudación total: $ 1.172.000</p></div>
+          </div>
+
+          <div class="sim-grid-2">
+            <div class="sim-card" data-hotspot="2">
+              <button type="button" class="hotspot-pin" data-pin="2">2</button>
+              <h4><span>Motor de Alertas Automáticas (/auditoria)</span><span class="sim-badge sim-badge--warn">Barrido Activo</span></h4>
+              <p>Detecta proactivamente packs con vencimiento ≤ 30 días o saldo ≤ 2 créditos:</p>
+              <div style="margin-top:8px; padding:9px 11px; border-radius:8px; background:rgba(245,158,11,0.14); border:1px solid rgba(245,158,11,0.4); font-size:0.79rem;">
+                🔔 <strong>[POCOS_CREDITOS]</strong> Pack <strong>PK-102</strong> (Expreso Norte SRL): quedan sólo <strong>2 créditos disponibles</strong> de 10.
+              </div>
+            </div>
+
+            <div class="sim-card" data-hotspot="3">
+              <button type="button" class="hotspot-pin" data-pin="3">3</button>
+              <h4><span>Bitácora Inmutable & Reset Demo</span><span class="sim-badge sim-badge--info">Auditoría</span></h4>
+              <table class="sim-table">
+                <thead>
+                  <tr><th>Evento</th><th>Actor</th><th>Detalle</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>CHECKIN_TURNO</strong></td><td>recepcion</td><td>Turno TF-1001 pasó a En atención</td></tr>
+                  <tr><td><strong>CONGELAMIENTO_APROBADO</strong></td><td>coordinador</td><td>Pack PK-101 extendido +15 días</td></tr>
+                  <tr><td><strong>TURNO_COMPLETADO</strong></td><td>mecanico</td><td>TF-1001 completado por Diego Rivas</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 'ia-ayuda',
+        shortTitle: '10. Asesor IA y FAQ',
+        title: 'Asesor Técnico con IA (Google Gemini) y Centro de Ayuda FAQ',
+        kicker: 'Inteligencia Artificial & Soporte Integrado',
+        subtitle: 'Chat técnico en tiempo real vía Socket.IO y centro interactivo de preguntas frecuentes con descarga directa del Manual en Word.',
+        urlPath: '/ayuda & Widget IA',
+        activeNav: 'ayuda',
+        role: 'admin',
+        annotations: [
+          {
+            num: 1,
+            title: 'Widget Flotante de Asesor IA con Google Gemini + Socket.IO',
+            tag: 'IA en Vivo',
+            desc: 'Presente en todas las pantallas del sistema. Permite realizar consultas mecánicas en tiempo real sin recargar la página mediante WebSockets.'
+          },
+          {
+            num: 2,
+            title: 'Centro de Ayuda con Buscador y Guía por Rol (/ayuda)',
+            tag: 'Autogestión',
+            desc: 'Incluye 16 preguntas frecuentes filtrables por categoría y palabra clave, más una tarjeta personalizada según el rol con el que iniciaste sesión.'
+          },
+          {
+            num: 3,
+            title: 'Descarga Directa del Manual de Usuario en Word (.docx)',
+            tag: 'Documentación',
+            desc: 'Desde /ayuda/manual cualquier usuario autenticado puede descargar el documento Word oficial con las 15 secciones completas del sistema.'
+          }
+        ],
+        renderHTML: () => `
+          <div class="sim-grid-2">
+            <div class="sim-card" data-hotspot="1">
+              <button type="button" class="hotspot-pin" data-pin="1">1</button>
+              <h4><span>Asesor Técnico Inteligente (Google Gemini)</span><span class="sim-badge sim-badge--ok">Socket.IO Tiempo Real</span></h4>
+              <div style="margin-top:8px; display:flex; flex-direction:column; gap:8px; font-size:0.8rem;">
+                <div style="align-self:flex-end; background:linear-gradient(135deg, var(--orange), #e8560a); color:#071019; font-weight:700; padding:8px 12px; border-radius:11px 11px 2px 11px; max-width:88%;">
+                  "Hilux 2022 vibra al frenar a más de 80 km/h, ¿qué servicio recomiendan agendar?"
+                </div>
+                <div style="align-self:flex-start; background:rgba(7,15,24,0.92); border:1px solid var(--border); color:var(--gray-light); padding:9px 12px; border-radius:2px 11px 11px 11px; max-width:92%;">
+                  <strong style="color:var(--orange-soft);">AutoBox Asesor IA:</strong> La vibración en pedal o volante al frenar suele indicar alabeo en discos delanteros o desgaste desparejo de pastillas. Recomendamos agendar el servicio de <strong>Frenos (90 min · Box con elevador)</strong> y verificar <strong>Alineación y balanceo</strong>.
+                </div>
+              </div>
+            </div>
+
+            <div class="sim-card" data-hotspot="2">
+              <button type="button" class="hotspot-pin" data-pin="2">2</button>
+              <h4><span>Centro de Ayuda y FAQ Interactivo (/ayuda)</span><span class="sim-badge sim-badge--info">16 FAQs + Buscador</span></h4>
+              <p>Búsqueda instantánea por palabra clave y filtros por módulo (Turnos, Packs Flota 10, Recepción y Taller, Coordinación, Roles e IA).</p>
+              <div data-hotspot="3" style="position:relative; margin-top:12px; padding:11px; border-radius:9px; background:rgba(255,107,24,0.14); border:1px solid var(--border-orange);">
+                <button type="button" class="hotspot-pin" data-pin="3">3</button>
+                <div style="font-size:0.82rem; font-weight:700; color:var(--white);">📄 Manual Oficial en Microsoft Word (.docx)</div>
+                <p style="font-size:0.77rem; margin-top:3px;">Incluye botón de descarga directa (<code style="color:var(--orange-soft);">/ayuda/manual</code>) con tablas, paso a paso y matriz de permisos.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="sim-card">
+            <h4><span>Recorrido Completado · Todos los Módulos Integrados</span><span class="sim-badge sim-badge--ok">100% Operativo en MongoDB Atlas</span></h4>
+            <p>Podés saltar a cualquier escena desde la barra superior o hacer clic en <strong>"Ir a la App ↗"</strong> para operar el sistema en vivo.</p>
+          </div>
+        `
+      }
+    ];
+
+    let currentSceneIndex = 0;
+    let activeHotspotNum = 1;
+    let autoPlayInterval = null;
+
+    const stepperEl = document.getElementById('sceneStepper');
+    const stageEl = document.getElementById('sceneStage');
+    const sidebarNavEl = document.getElementById('simSidebarNav');
+    const urlPathEl = document.getElementById('simUrlPath');
+    const roleBadgeEl = document.getElementById('simRoleBadge');
+    const userRoleLabelEl = document.getElementById('simUserRoleLabel');
+    const userNameLabelEl = document.getElementById('simUserNameLabel');
+    const annotCounterEl = document.getElementById('annotSceneCounter');
+    const annotTitleEl = document.getElementById('annotSceneTitle');
+    const annotListEl = document.getElementById('annotationList');
+    const progressBarEl = document.getElementById('tourProgressBar');
+    const btnAutoPlay = document.getElementById('btnAutoPlay');
+    const btnToggleAnnotations = document.getElementById('btnToggleAnnotations');
+
+    function renderStepper() {
+      stepperEl.innerHTML = SCENES.map((sc, idx) => `
+        <button type="button" class="tour-step-pill ${idx === currentSceneIndex ? 'is-current' : ''}" data-scene-idx="${idx}">
+          ${sc.shortTitle}
+        </button>
+      `).join('');
+    }
+
+    function renderSidebar(role, activeNavId) {
+      const rInfo = ROLES_INFO[role] || ROLES_INFO.admin;
+      roleBadgeEl.textContent = `Rol: ${rInfo.etiqueta}`;
+      userRoleLabelEl.textContent = rInfo.etiqueta;
+      userNameLabelEl.textContent = rInfo.nombre;
+
+      sidebarNavEl.innerHTML = NAV_ITEMS.map((item) => {
+        const allowed = item.roles.includes(role);
+        const isActive = item.id === activeNavId;
+        return `
+          <div class="sim-nav-item ${isActive ? 'is-active' : ''} ${!allowed ? 'is-restricted' : ''}"
+               data-nav-scene="${item.sceneIndex}"
+               title="${allowed ? 'Ir al módulo ' + item.label : 'Restringido para el rol ' + role}">
+            <span>${item.label}</span>
+            <span style="font-size:0.7rem;">${!allowed ? '🔒' : isActive ? '●' : ''}</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function highlightHotspot(num) {
+      activeHotspotNum = num;
+      document.querySelectorAll('.sim-card').forEach((card) => {
+        card.classList.remove('is-highlighted');
+      });
+      document.querySelectorAll('.hotspot-pin').forEach((pin) => {
+        pin.classList.toggle('is-active', Number(pin.getAttribute('data-pin')) === num);
+      });
+      document.querySelectorAll('.annotation-box').forEach((box) => {
+        box.classList.toggle('is-active', Number(box.getAttribute('data-annot')) === num);
+      });
+
+      const targetEl = document.querySelector(`[data-hotspot="${num}"]`);
+      if (targetEl && targetEl.classList.contains('sim-card')) {
+        targetEl.classList.add('is-highlighted');
+      }
+    }
+
+    function updateSceneDOM() {
+      const scene = SCENES[currentSceneIndex];
+      const effectiveRole = currentSceneIndex === 0 ? currentRoleDemo : scene.role;
+
+      renderStepper();
+      renderSidebar(effectiveRole, scene.activeNav);
+
+      urlPathEl.textContent = scene.urlPath;
+      progressBarEl.style.width = `${((currentSceneIndex + 1) / SCENES.length) * 100}%`;
+
+      stageEl.innerHTML = `
+        <div class="sim-header">
+          <div>
+            <span class="sim-kicker">${scene.kicker}</span>
+            <h2 class="sim-title" id="sceneMainHeading" tabindex="-1">${scene.title}</h2>
+            <p class="sim-subtitle">${scene.subtitle}</p>
+          </div>
+          <span class="sim-badge sim-badge--info">Escena ${currentSceneIndex + 1} / ${SCENES.length}</span>
+        </div>
+        ${scene.renderHTML()}
+      `;
+
+      annotCounterEl.textContent = `ESCENA ${currentSceneIndex + 1} DE ${SCENES.length}`;
+      annotTitleEl.textContent = scene.title;
+      annotListEl.innerHTML = scene.annotations.map((a) => `
+        <article class="annotation-box ${a.num === 1 ? 'is-active' : ''}" data-annot="${a.num}">
+          <div class="annotation-box__head">
+            <span class="annotation-box__num">${a.num}</span>
+            <span class="annotation-box__title">${a.title}</span>
+            <span class="annotation-box__tag">${a.tag}</span>
+          </div>
+          <p class="annotation-box__desc">${a.desc}</p>
+        </article>
+      `).join('');
+
+      highlightHotspot(1);
+    }
+
+    function goToScene(index) {
+      const nextIndex = (index + SCENES.length) % SCENES.length;
+      currentSceneIndex = nextIndex;
+
+      if (!document.startViewTransition) {
+        updateSceneDOM();
+        document.getElementById('sceneMainHeading')?.focus();
+        return;
+      }
+
+      const transition = document.startViewTransition(() => {
+        updateSceneDOM();
+      });
+      transition.finished.finally(() => {
+        document.getElementById('sceneMainHeading')?.focus();
+      });
+    }
+
+    window.cambiarRolSimulado = function (rol) {
+      currentRoleDemo = rol;
+      updateSceneDOM();
+      highlightHotspot(2);
+    };
+
+    // Eventos de navegación
+    document.getElementById('btnPrevScene').addEventListener('click', () => goToScene(currentSceneIndex - 1));
+    document.getElementById('btnNextScene').addEventListener('click', () => goToScene(currentSceneIndex + 1));
+
+    stepperEl.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-scene-idx]');
+      if (!btn) return;
+      goToScene(Number(btn.getAttribute('data-scene-idx')));
+    });
+
+    sidebarNavEl.addEventListener('click', (e) => {
+      const navItem = e.target.closest('[data-nav-scene]');
+      if (!navItem) return;
+      goToScene(Number(navItem.getAttribute('data-nav-scene')));
+    });
+
+    annotListEl.addEventListener('click', (e) => {
+      const box = e.target.closest('[data-annot]');
+      if (!box) return;
+      highlightHotspot(Number(box.getAttribute('data-annot')));
+    });
+
+    annotListEl.addEventListener('mouseover', (e) => {
+      const box = e.target.closest('[data-annot]');
+      if (!box) return;
+      highlightHotspot(Number(box.getAttribute('data-annot')));
+    });
+
+    stageEl.addEventListener('click', (e) => {
+      const pin = e.target.closest('[data-pin]');
+      if (!pin) return;
+      highlightHotspot(Number(pin.getAttribute('data-pin')));
+    });
+
+    // Reproducción automática con botón accesible de Pausa / Reproducir (sin aria-pressed cambiante)
+    function toggleAutoPlay() {
+      if (autoPlayInterval) {
+        clearInterval(autoPlayInterval);
+        autoPlayInterval = null;
+        btnAutoPlay.textContent = '▶ Reproducir recorrido';
+        btnAutoPlay.classList.remove('tour-btn--active');
+      } else {
+        btnAutoPlay.textContent = '⏸ Pausar recorrido';
+        btnAutoPlay.classList.add('tour-btn--active');
+        autoPlayInterval = setInterval(() => {
+          goToScene(currentSceneIndex + 1);
+        }, 5500);
+      }
+    }
+
+    btnAutoPlay.addEventListener('click', toggleAutoPlay);
+
+    btnToggleAnnotations.addEventListener('click', () => {
+      const hidden = document.body.classList.toggle('hide-annotations');
+      btnToggleAnnotations.textContent = hidden ? 'Mostrar anotaciones' : 'Ocultar anotaciones';
+      btnToggleAnnotations.classList.toggle('tour-btn--active', hidden);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') goToScene(currentSceneIndex + 1);
+      if (e.key === 'ArrowLeft') goToScene(currentSceneIndex - 1);
+    });
+
+    // Inicializar escena 1
+    updateSceneDOM();
+  </script>
+</body>
+</html>

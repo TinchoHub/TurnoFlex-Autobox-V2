@@ -28,4 +28,5 @@ const auditoriaSchema = new mongoose.Schema(
     }
 );
 
-export default mongoose.model('Auditoria', auditoriaSchema);
+import { wrapModelForDemo } from '../services/demoSessionStore.js';
+export default wrapModelForDemo(mongoose.model('Auditoria', auditoriaSchema), 'Auditoria');

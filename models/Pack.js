@@ -58,4 +58,5 @@ const packSchema = new mongoose.Schema(
     }
 );
 
-export default mongoose.model('Pack', packSchema);
+import { wrapModelForDemo } from '../services/demoSessionStore.js';
+export default wrapModelForDemo(mongoose.model('Pack', packSchema), 'Pack');

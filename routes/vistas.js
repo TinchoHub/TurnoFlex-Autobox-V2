@@ -6,11 +6,18 @@ import { protegerRuta, requiereRol } from '../middlewares/authMiddleware.js';
 const router = express.Router();
 
 // ==========================================
-// Rutas Públicas (Autenticación con MongoDB)
+// Rutas Públicas (Autenticación y Modo Demo por QR)
 // ==========================================
 router.get('/login', authController.renderLogin);
 router.post('/login', authController.procesarLogin);
 router.get('/logout', authController.procesarLogout);
+
+// Acceso directo en Modo Demo (saltea login, crea sesión temporal en memoria como "Usuario Demo")
+router.get('/demo', authController.iniciarModoDemo);
+router.post('/demo/rol', protegerRuta, authController.cambiarRolDemo);
+router.post('/demo/reset', protegerRuta, authController.reiniciarMiDemo);
+router.get('/qr-demo', authController.renderQrDemo);
+router.get('/qr-demo.svg', authController.servirSvgQrDemo);
 
 // ==========================================
 // Rutas Protegidas (Requieren Login y Rol autorizado)
@@ -74,5 +81,8 @@ router.get('/asistente', protegerRuta, (req, res) => {
 // Centro de Ayuda y Preguntas Frecuentes (accesible para todos los roles autenticados)
 router.get('/ayuda', protegerRuta, vistasController.renderAyuda);
 router.get('/ayuda/manual', protegerRuta, vistasController.descargarManualWord);
+router.get('/presentacion', (req, res) => {
+    res.redirect('/presentacion.html');
+});
 
 export default router;

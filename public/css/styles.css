@@ -1859,3 +1859,125 @@ form {
 .tf-rules-list li strong {
   color: var(--white);
 }
+
+/* ==========================================
+   MODO DEMO BANNER & PANTALLA DE CÓDIGO QR
+   ========================================== */
+.tf-demo-banner {
+  background: linear-gradient(135deg, rgba(255, 107, 24, 0.16), rgba(14, 27, 40, 0.94));
+  border: 1px solid rgba(255, 107, 24, 0.55);
+  border-left: 4px solid var(--orange);
+  border-radius: 13px;
+  padding: 12px 16px;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.tf-demo-banner__info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 0.85rem;
+  color: var(--gray-light);
+}
+
+.tf-demo-banner__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.tf-demo-role-form {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0 !important;
+  padding: 4px 10px !important;
+  border-radius: 8px !important;
+  background: rgba(5, 14, 22, 0.85) !important;
+  border: 1px solid var(--border) !important;
+  width: auto !important;
+}
+
+.tf-demo-role-form label {
+  font-size: 0.76rem;
+  color: var(--gray);
+  margin: 0;
+  white-space: nowrap;
+}
+
+.tf-demo-role-form select {
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: rgba(15, 27, 39, 0.95);
+  color: var(--orange-soft);
+  font-weight: 700;
+  font-size: 0.79rem;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.tf-qr-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.tf-qr-card .tf-card__header {
+  width: 100%;
+  text-align: left;
+}
+
+.tf-qr-box {
+  width: 260px;
+  height: 260px;
+  max-width: 100%;
+  margin: 14px auto;
+  padding: 14px;
+  background: #ffffff;
+  border-radius: 16px;
+  border: 3px solid var(--orange);
+  box-shadow: 0 12px 34px rgba(255, 107, 24, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tf-qr-box svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.tf-qr-url-box {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: rgba(5, 14, 22, 0.85);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  word-break: break-all;
+}
+
+.tf-qr-url-label {
+  font-size: 0.74rem;
+  color: var(--gray);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.tf-qr-url-box code {
+  color: var(--orange-soft);
+  font-size: 0.9rem;
+  font-weight: 700;
+}

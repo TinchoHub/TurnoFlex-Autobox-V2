@@ -41,3 +41,18 @@ block contenido
       )
 
     button.boton(type="submit") Ingresar
+
+  .tf-card(style="max-width:520px; margin-top:22px; border-left:4px solid #ff6b18;")
+    .tf-card__header
+      div
+        span.tf-badge.tf-badge--warn Acceso rápido sin credenciales
+        h3(style="margin-top:8px;") Modo Demo Interactivo & Código QR
+      span.tf-badge.tf-badge--info Sesión aislada
+    p(style="color:var(--gray-light); font-size:0.88rem; line-height:1.5; margin-bottom:14px;")
+      | Ingresá directamente como 
+      strong(style="color:#fff;") Usuario Demo
+      |  para explorar todos los módulos del sistema. Tus pruebas se almacenan únicamente en tu sesión temporal y se descartan al salir, sin afectar la base de datos MongoDB.
+    .actions(style="margin-top:0; display:flex; gap:10px; flex-wrap:wrap;")
+      a.btn.btn--primary(href="/demo") ▶ Entrar ahora en Modo Demo
+      a.btn.btn--secondary(href="/qr-demo") 📱 Ver Código QR para Invitados
+      a.btn.btn--secondary(href="/presentacion.html" target="_blank") Recorrido Guiado
