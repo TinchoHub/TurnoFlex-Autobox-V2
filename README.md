@@ -1,5 +1,7 @@
 # TurnoFlex · AutoBox V2 — Gestión integral de turnos y operación para talleres mecánicos
 
+# Ir a la demo (https://turnoflex-autobox-v2.vercel.app/demo)
+
 ![Vista previa de TurnoFlex · AutoBox V2](docs/img/preview-app.svg)
 
 Aplicación web para administrar **clientes (particulares y flotas), vehículos, turnos inteligentes, packs prepagos (Pack Flota 10), recepción, operación en taller, coordinación, liquidaciones de mecánicos y auditoría** de una red de talleres mecánicos multisucursal (**AutoBox Norte, Oeste y CABA**). Incluye **Asesor Técnico con IA (Gemini)** en tiempo real y **Modo Demo Multi-Usuario por Código QR** con sesiones aisladas en memoria.
