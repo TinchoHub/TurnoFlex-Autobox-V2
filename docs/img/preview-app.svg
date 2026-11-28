@@ -1,0 +1,265 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 760" width="100%" height="100%" role="img" aria-label="Captura de pantalla de TurnoFlex · AutoBox">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050c14"/>
+      <stop offset="55%" stop-color="#0a1724"/>
+      <stop offset="100%" stop-color="#060f18"/>
+    </linearGradient>
+    <linearGradient id="sidebarGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#08131f"/>
+      <stop offset="100%" stop-color="#040a11"/>
+    </linearGradient>
+    <linearGradient id="orangeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff8c42"/>
+      <stop offset="100%" stop-color="#ff6b18"/>
+    </linearGradient>
+    <linearGradient id="cyanGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#7be3f2"/>
+      <stop offset="100%" stop-color="#4cc3d9"/>
+    </linearGradient>
+    <linearGradient id="demoBannerGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2a1810"/>
+      <stop offset="100%" stop-color="#0e1b28"/>
+    </linearGradient>
+    <filter id="cardShadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#000000" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+
+  <!-- Marco de ventana del navegador -->
+  <rect width="1280" height="760" rx="16" fill="url(#bgGrad)" stroke="#1e293b" stroke-width="2"/>
+
+  <!-- Barra superior del navegador -->
+  <rect x="2" y="2" width="1276" height="44" rx="14" fill="#04090f"/>
+  <rect x="2" y="32" width="1276" height="14" fill="#04090f"/>
+  <line x1="0" y1="46" x2="1280" y2="46" stroke="#1e293b" stroke-width="1"/>
+
+  <!-- Botones de ventana -->
+  <circle cx="26" cy="24" r="6.5" fill="#ef4444"/>
+  <circle cx="48" cy="24" r="6.5" fill="#f59e0b"/>
+  <circle cx="70" cy="24" r="6.5" fill="#22c55e"/>
+
+  <!-- Barra de direcciones -->
+  <rect x="110" y="10" width="920" height="28" rx="7" fill="#0d1a27" stroke="#1e293b" stroke-width="1"/>
+  <text x="128" y="28" fill="#64748b" font-family="Consolas, monospace" font-size="13">https://turno-flex-auto-box-v2.vercel.app</text>
+  <text x="418" y="28" fill="#ff8c42" font-family="Consolas, monospace" font-size="13" font-weight="bold">/dashboard</text>
+  <circle cx="885" cy="24" r="4.5" fill="#22c55e"/>
+  <text x="896" y="28" fill="#4ade80" font-family="Segoe UI, sans-serif" font-size="12" font-weight="600">MongoDB Atlas · Conectado</text>
+
+  <!-- Badge superior derecho -->
+  <rect x="1050" y="11" width="206" height="26" rx="13" fill="#29170e" stroke="#ff6b18" stroke-width="1"/>
+  <text x="1153" y="28" text-anchor="middle" fill="#ff8c42" font-family="Segoe UI, sans-serif" font-size="11.5" font-weight="bold">TURNOFLEX · AUTOBOX V2</text>
+
+  <!-- ==================== SIDEBAR IZQUIERDO ==================== -->
+  <rect x="2" y="47" width="235" height="711" fill="url(#sidebarGrad)"/>
+  <line x1="237" y1="47" x2="237" y2="758" stroke="#1e293b" stroke-width="1"/>
+
+  <!-- Logo AutoBox -->
+  <rect x="22" y="66" width="42" height="42" rx="10" fill="url(#orangeGrad)"/>
+  <text x="43" y="93" text-anchor="middle" fill="#071019" font-family="Segoe UI, sans-serif" font-size="18" font-weight="900">AB</text>
+  <text x="76" y="86" fill="#f8fafc" font-family="Segoe UI, sans-serif" font-size="18" font-weight="900" letter-spacing="1">AUTOBOX</text>
+  <text x="76" y="103" fill="#ff8c42" font-family="Segoe UI, sans-serif" font-size="10.5" font-weight="700" letter-spacing="1.5">TURNOFLEX</text>
+  <line x1="20" y1="124" x2="218" y2="124" stroke="#1e293b" stroke-width="1"/>
+
+  <!-- Ítems de navegación -->
+  <g font-family="Segoe UI, sans-serif" font-size="13" font-weight="600" fill="#cbd5e1">
+    <text x="48" y="154">Inicio</text>
+    <circle cx="30" cy="149" r="3.5" fill="#64748b"/>
+
+    <text x="48" y="188">Clientes</text>
+    <circle cx="30" cy="183" r="3.5" fill="#64748b"/>
+
+    <text x="48" y="222">Vehículos</text>
+    <circle cx="30" cy="217" r="3.5" fill="#64748b"/>
+
+    <text x="48" y="256">Turnos</text>
+    <circle cx="30" cy="251" r="3.5" fill="#64748b"/>
+
+    <text x="48" y="290">Packs y créditos</text>
+    <circle cx="30" cy="285" r="3.5" fill="#64748b"/>
+
+    <text x="48" y="324">Recepción</text>
+    <circle cx="30" cy="319" r="3.5" fill="#64748b"/>
+
+    <text x="48" y="358">Taller</text>
+    <circle cx="30" cy="353" r="3.5" fill="#64748b"/>
+
+    <text x="48" y="392">Coordinación</text>
+    <circle cx="30" cy="387" r="3.5" fill="#64748b"/>
+
+    <text x="48" y="426">Liquidaciones</text>
+    <circle cx="30" cy="421" r="3.5" fill="#64748b"/>
+
+    <!-- Ítem Activo: Dashboard -->
+    <rect x="16" y="441" width="205" height="34" rx="9" fill="#2c1910" stroke="#ff6b18" stroke-width="1.2"/>
+    <circle cx="30" cy="458" r="4" fill="#ff6b18"/>
+    <text x="48" y="463" fill="#ff8c42" font-weight="800">Dashboard</text>
+
+    <text x="48" y="497">Auditoría</text>
+    <circle cx="30" cy="492" r="3.5" fill="#64748b"/>
+
+    <text x="48" y="531">Usuarios</text>
+    <circle cx="30" cy="526" r="3.5" fill="#64748b"/>
+
+    <text x="48" y="565">Ayuda / FAQ</text>
+    <circle cx="30" cy="560" r="3.5" fill="#64748b"/>
+
+    <text x="48" y="599" fill="#ff8c42">Código QR Demo</text>
+    <circle cx="30" cy="594" r="3.5" fill="#ff8c42"/>
+  </g>
+
+  <!-- Pie de Sidebar (Usuario Activo) -->
+  <rect x="16" y="684" width="205" height="56" rx="10" fill="#0d1b29" stroke="#1e293b" stroke-width="1"/>
+  <text x="30" y="706" fill="#ff8c42" font-family="Segoe UI, sans-serif" font-size="10.5" font-weight="800">ADMINISTRADOR · SESIÓN ACTIVA</text>
+  <text x="30" y="726" fill="#ffffff" font-family="Segoe UI, sans-serif" font-size="13.5" font-weight="800">Administrador AutoBox</text>
+
+  <!-- ==================== CONTENIDO PRINCIPAL ==================== -->
+
+  <!-- Banner Modo Demo / Acceso QR -->
+  <rect x="262" y="64" width="992" height="46" rx="11" fill="url(#demoBannerGrad)" stroke="#ff6b18" stroke-width="1.2"/>
+  <rect x="276" y="75" width="116" height="24" rx="12" fill="#3b2110" stroke="#ff8c42" stroke-width="1"/>
+  <text x="334" y="91" text-anchor="middle" fill="#fbbf24" font-family="Segoe UI, sans-serif" font-size="10.5" font-weight="800">MODO DEMO &amp; QR</text>
+  <text x="406" y="91" fill="#e2e8f0" font-family="Segoe UI, sans-serif" font-size="12.5">Multi-usuario con sesión temporal aislada · 7 roles RBAC · Motor de disponibilidad por sucursal, mecánico y elevador</text>
+  <rect x="1136" y="74" width="102" height="26" rx="7" fill="url(#orangeGrad)"/>
+  <text x="1187" y="91" text-anchor="middle" fill="#071019" font-family="Segoe UI, sans-serif" font-size="11.5" font-weight="800">Ver QR Demo</text>
+
+  <!-- Encabezado de página -->
+  <text x="264" y="138" fill="#ff8c42" font-family="Segoe UI, sans-serif" font-size="11" font-weight="800" letter-spacing="1.2">GESTIÓN OPERATIVA MULTISUCURSAL · NORTE · OESTE · CABA</text>
+  <text x="264" y="166" fill="#ffffff" font-family="Segoe UI, sans-serif" font-size="25" font-weight="900">Tablero de Control &amp; Agenda TurnoFlex · AutoBox</text>
+
+  <!-- 4 Tarjetas KPI -->
+  <g filter="url(#cardShadow)">
+    <!-- KPI 1 -->
+    <rect x="262" y="186" width="236" height="104" rx="13" fill="#101f2f" stroke="#1e293b" stroke-width="1.2"/>
+    <text x="280" y="212" fill="#94a3b8" font-family="Segoe UI, sans-serif" font-size="11.5" font-weight="700">TURNOS DEL PERÍODO</text>
+    <text x="280" y="250" fill="#ffffff" font-family="Segoe UI, sans-serif" font-size="30" font-weight="900">18</text>
+    <rect x="335" y="230" width="142" height="22" rx="11" fill="#0d2e22" stroke="#22c55e" stroke-width="1"/>
+    <text x="406" y="245" text-anchor="middle" fill="#4ade80" font-family="Segoe UI, sans-serif" font-size="10.5" font-weight="700">Sin solapamientos</text>
+    <text x="280" y="274" fill="#cbd5e1" font-family="Segoe UI, sans-serif" font-size="11.5">3 sucursales · 6 boxes activos</text>
+
+    <!-- KPI 2 -->
+    <rect x="514" y="186" width="236" height="104" rx="13" fill="#101f2f" stroke="#1e293b" stroke-width="1.2"/>
+    <text x="532" y="212" fill="#94a3b8" font-family="Segoe UI, sans-serif" font-size="11.5" font-weight="700">TASA NO-SHOW / TARDÍA</text>
+    <text x="532" y="250" fill="#ff8c42" font-family="Segoe UI, sans-serif" font-size="30" font-weight="900">16.7%</text>
+    <rect x="632" y="230" width="102" height="22" rx="11" fill="#361c12" stroke="#f59e0b" stroke-width="1"/>
+    <text x="683" y="245" text-anchor="middle" fill="#fbbf24" font-family="Segoe UI, sans-serif" font-size="10.5" font-weight="700">Ventana 24 h</text>
+    <text x="532" y="274" fill="#cbd5e1" font-family="Segoe UI, sans-serif" font-size="11.5">Retención automática de seña</text>
+
+    <!-- KPI 3 -->
+    <rect x="766" y="186" width="236" height="104" rx="13" fill="#101f2f" stroke="#1e293b" stroke-width="1.2"/>
+    <text x="784" y="212" fill="#94a3b8" font-family="Segoe UI, sans-serif" font-size="11.5" font-weight="700">USO DE PACKS FLOTA 10</text>
+    <text x="784" y="250" fill="#7be3f2" font-family="Segoe UI, sans-serif" font-size="30" font-weight="900">44.4%</text>
+    <rect x="886" y="230" width="100" height="22" rx="11" fill="#0f293a" stroke="#4cc3d9" stroke-width="1"/>
+    <text x="936" y="245" text-anchor="middle" fill="#7dd3fc" font-family="Segoe UI, sans-serif" font-size="10.5" font-weight="700">Tope 80% freeze</text>
+    <text x="784" y="274" fill="#cbd5e1" font-family="Segoe UI, sans-serif" font-size="11.5">3 packs corporativos activos</text>
+
+    <!-- KPI 4 -->
+    <rect x="1018" y="186" width="236" height="104" rx="13" fill="#101f2f" stroke="#1e293b" stroke-width="1.2"/>
+    <text x="1036" y="212" fill="#94a3b8" font-family="Segoe UI, sans-serif" font-size="11.5" font-weight="700">RECAUDACIÓN TOTAL</text>
+    <text x="1036" y="250" fill="#4ade80" font-family="Segoe UI, sans-serif" font-size="26" font-weight="900">$ 1.332.000</text>
+    <text x="1036" y="274" fill="#cbd5e1" font-family="Segoe UI, sans-serif" font-size="11.5">Comisión taller: 35% mecánicos</text>
+  </g>
+
+  <!-- ==================== FILA MEDIA: GRÁFICO + PACKS FLOTA 10 ==================== -->
+  <g filter="url(#cardShadow)">
+    <!-- Tarjeta izquierda: Gráfico de Facturación y Ocupación por Sucursal -->
+    <rect x="262" y="308" width="488" height="205" rx="14" fill="#101f2f" stroke="#1e293b" stroke-width="1.2"/>
+    <text x="284" y="336" fill="#ffffff" font-family="Segoe UI, sans-serif" font-size="15.5" font-weight="800">Facturación y Carga Operativa por Sucursal</text>
+    <text x="284" y="354" fill="#94a3b8" font-family="Segoe UI, sans-serif" font-size="12">Distribución entre AutoBox Norte, AutoBox Oeste y AutoBox CABA</text>
+
+    <!-- Eje base del gráfico -->
+    <line x1="290" y1="468" x2="720" y2="468" stroke="#1e293b" stroke-width="1.5"/>
+
+    <!-- Barra 1: AutoBox Norte -->
+    <rect x="335" y="382" width="58" height="86" rx="7" fill="url(#orangeGrad)"/>
+    <text x="364" y="374" text-anchor="middle" fill="#ff8c42" font-family="Segoe UI, sans-serif" font-size="11.5" font-weight="800">$ 622k</text>
+    <text x="364" y="488" text-anchor="middle" fill="#cbd5e1" font-family="Segoe UI, sans-serif" font-size="12" font-weight="600">AutoBox Norte</text>
+
+    <!-- Barra 2: AutoBox Oeste -->
+    <rect x="475" y="400" width="58" height="68" rx="7" fill="url(#cyanGrad)"/>
+    <text x="504" y="392" text-anchor="middle" fill="#7dd3fc" font-family="Segoe UI, sans-serif" font-size="11.5" font-weight="800">$ 410k</text>
+    <text x="504" y="488" text-anchor="middle" fill="#cbd5e1" font-family="Segoe UI, sans-serif" font-size="12" font-weight="600">AutoBox Oeste</text>
+
+    <!-- Barra 3: AutoBox CABA -->
+    <rect x="615" y="414" width="58" height="54" rx="7" fill="url(#orangeGrad)"/>
+    <text x="644" y="406" text-anchor="middle" fill="#ff8c42" font-family="Segoe UI, sans-serif" font-size="11.5" font-weight="800">$ 300k</text>
+    <text x="644" y="488" text-anchor="middle" fill="#cbd5e1" font-family="Segoe UI, sans-serif" font-size="12" font-weight="600">AutoBox CABA</text>
+
+    <!-- Tarjeta derecha: Estado de Packs Flota 10 -->
+    <rect x="766" y="308" width="488" height="205" rx="14" fill="#101f2f" stroke="#1e293b" stroke-width="1.2"/>
+    <text x="788" y="336" fill="#ffffff" font-family="Segoe UI, sans-serif" font-size="15.5" font-weight="800">Control de Packs Flota 10 y Congelamientos</text>
+    <text x="788" y="354" fill="#94a3b8" font-family="Segoe UI, sans-serif" font-size="12">Seguimiento de créditos prepagos y bloqueo automático al 80%</text>
+
+    <!-- Pack 1 -->
+    <rect x="788" y="370" width="444" height="58" rx="10" fill="#09131d" stroke="#1e293b" stroke-width="1"/>
+    <text x="804" y="391" fill="#ffffff" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700">Distribuidora ABC · Pack Flota 10</text>
+    <rect x="1144" y="377" width="72" height="20" rx="10" fill="#0d2e22" stroke="#22c55e" stroke-width="1"/>
+    <text x="1180" y="391" text-anchor="middle" fill="#4ade80" font-family="Segoe UI, sans-serif" font-size="10.5" font-weight="700">6/10 usados</text>
+    <rect x="804" y="404" width="412" height="8" rx="4" fill="#1e293b"/>
+    <rect x="804" y="404" width="247" height="8" rx="4" fill="url(#orangeGrad)"/>
+
+    <!-- Pack 2 -->
+    <rect x="788" y="438" width="444" height="58" rx="10" fill="#09131d" stroke="#1e293b" stroke-width="1"/>
+    <text x="804" y="459" fill="#ffffff" font-family="Segoe UI, sans-serif" font-size="13" font-weight="700">Reparto Sur · Pack Flota 10 (≥ 80% Bloquea Freeze)</text>
+    <rect x="1144" y="445" width="72" height="20" rx="10" fill="#3b1519" stroke="#ef4444" stroke-width="1"/>
+    <text x="1180" y="459" text-anchor="middle" fill="#f87171" font-family="Segoe UI, sans-serif" font-size="10.5" font-weight="700">8/10 usados</text>
+    <rect x="804" y="472" width="412" height="8" rx="4" fill="#1e293b"/>
+    <rect x="804" y="472" width="330" height="8" rx="4" fill="#ef4444"/>
+  </g>
+
+  <!-- ==================== FILA INFERIOR: TABLA DE TURNOS & OPERACIÓN ==================== -->
+  <g filter="url(#cardShadow)">
+    <rect x="262" y="530" width="992" height="208" rx="14" fill="#101f2f" stroke="#1e293b" stroke-width="1.2"/>
+    <text x="284" y="558" fill="#ffffff" font-family="Segoe UI, sans-serif" font-size="15.5" font-weight="800">Bandeja Operativa de Turnos (Recepción &amp; Taller)</text>
+
+    <!-- Cabecera de tabla -->
+    <rect x="282" y="572" width="952" height="28" rx="6" fill="#08111a"/>
+    <g fill="#94a3b8" font-family="Segoe UI, sans-serif" font-size="11" font-weight="700">
+      <text x="296" y="590">CÓDIGO</text>
+      <text x="385" y="590">CLIENTE / FLOTA</text>
+      <text x="545" y="590">VEHÍCULO</text>
+      <text x="690" y="590">SERVICIO / SUCURSAL / BOX</text>
+      <text x="955" y="590">MECÁNICO</text>
+      <text x="1085" y="590">ESTADO</text>
+    </g>
+
+    <!-- Fila 1 -->
+    <g font-family="Segoe UI, sans-serif" font-size="12.5" fill="#e2e8f0">
+      <text x="296" y="624" fill="#ff8c42" font-weight="800">AB-00018</text>
+      <text x="385" y="624" font-weight="600">Ana Gómez</text>
+      <text x="545" y="624">AB 123 CD · VW Gol</text>
+      <text x="690" y="624">Diagnóstico · Norte · Box 2 Rápido</text>
+      <text x="955" y="624">Diego Rivas</text>
+      <rect x="1082" y="608" width="92" height="22" rx="11" fill="#362210" stroke="#f59e0b" stroke-width="1"/>
+      <text x="1128" y="623" text-anchor="middle" fill="#fbbf24" font-size="11" font-weight="700">En atención</text>
+    </g>
+    <line x1="282" y1="638" x2="1234" y2="638" stroke="#1e293b" stroke-width="1"/>
+
+    <!-- Fila 2 -->
+    <g font-family="Segoe UI, sans-serif" font-size="12.5" fill="#e2e8f0">
+      <text x="296" y="666" fill="#ff8c42" font-weight="800">AB-00011</text>
+      <text x="385" y="666" font-weight="600">Distribuidora ABC</text>
+      <text x="545" y="666">AA 105 FL · Fiorino</text>
+      <text x="690" y="666">Preventivo · Norte · Box 1 Elevador</text>
+      <text x="955" y="666">Diego Rivas</text>
+      <rect x="1082" y="650" width="92" height="22" rx="11" fill="#0d2e22" stroke="#22c55e" stroke-width="1"/>
+      <text x="1128" y="665" text-anchor="middle" fill="#4ade80" font-size="11" font-weight="700">Confirmado</text>
+    </g>
+    <line x1="282" y1="680" x2="1234" y2="680" stroke="#1e293b" stroke-width="1"/>
+
+    <!-- Fila 3 -->
+    <g font-family="Segoe UI, sans-serif" font-size="12.5" fill="#e2e8f0">
+      <text x="296" y="708" fill="#ff8c42" font-weight="800">AB-00015</text>
+      <text x="385" y="708" font-weight="600">Ana Gómez</text>
+      <text x="545" y="708">AD 890 EF · Etios</text>
+      <text x="690" y="708">Revisión general · CABA · Box 1 Elevador</text>
+      <text x="955" y="708">Iván Costa</text>
+      <rect x="1082" y="692" width="92" height="22" rx="11" fill="#0d2e22" stroke="#22c55e" stroke-width="1"/>
+      <text x="1128" y="707" text-anchor="middle" fill="#4ade80" font-size="11" font-weight="700">Completado</text>
+    </g>
+  </g>
+
+  <!-- Botón flotante Asesor IA -->
+  <circle cx="1222" cy="702" r="28" fill="url(#orangeGrad)" stroke="#ffffff" stroke-width="2" filter="url(#cardShadow)"/>
+  <text x="1222" y="707" text-anchor="middle" fill="#071019" font-family="Segoe UI, sans-serif" font-size="13" font-weight="900">IA</text>
+</svg>
