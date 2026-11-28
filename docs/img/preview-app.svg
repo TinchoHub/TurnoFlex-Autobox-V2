@@ -41,8 +41,8 @@
 
   <!-- Barra de direcciones -->
   <rect x="110" y="10" width="920" height="28" rx="7" fill="#0d1a27" stroke="#1e293b" stroke-width="1"/>
-  <text x="128" y="28" fill="#64748b" font-family="Consolas, monospace" font-size="13">https://turno-flex-auto-box-v2.vercel.app</text>
-  <text x="418" y="28" fill="#ff8c42" font-family="Consolas, monospace" font-size="13" font-weight="bold">/dashboard</text>
+  <text x="128" y="28" fill="#64748b" font-family="Consolas, monospace" font-size="13">https://turnoflex-autobox-v2.vercel.app</text>
+  <text x="404" y="28" fill="#ff8c42" font-family="Consolas, monospace" font-size="13" font-weight="bold">/dashboard</text>
   <circle cx="885" cy="24" r="4.5" fill="#22c55e"/>
   <text x="896" y="28" fill="#4ade80" font-family="Segoe UI, sans-serif" font-size="12" font-weight="600">MongoDB Atlas · Conectado</text>
 

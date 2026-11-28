@@ -1,8 +1,20 @@
 # TurnoFlex · AutoBox V2 — Gestión integral de turnos y operación para talleres mecánicos
 
-# Ir a la demo (https://turnoflex-autobox-v2.vercel.app/demo)
+<p align="left">
+  <a href="https://turnoflex-autobox-v2.vercel.app/demo" target="_blank">
+    <img src="https://img.shields.io/badge/%E2%96%B6%20Probar%20Demo%20en%20Vivo-Sin%20Login%20(Modo%20Demo)-ff6b18?style=for-the-badge&logoColor=white" alt="Probar Demo en Vivo" />
+  </a>
+  <a href="https://turnoflex-autobox-v2.vercel.app/qr-demo" target="_blank">
+    <img src="https://img.shields.io/badge/%F0%9F%93%B1%20C%C3%B3digo%20QR-Acceso%20Multi--Usuario-0e1b28?style=for-the-badge&borderColor=ff6b18" alt="Código QR Demo" />
+  </a>
+  <a href="https://turnoflex-autobox-v2.vercel.app/presentacion.html" target="_blank">
+    <img src="https://img.shields.io/badge/%E2%9C%A8%20Recorrido%20Guiado-Presentaci%C3%B3n%20Interactiva-1e293b?style=for-the-badge" alt="Recorrido Guiado" />
+  </a>
+</p>
 
-![Vista previa de TurnoFlex · AutoBox V2](docs/img/preview-app.svg)
+> 🚀 **Acceso directo sin credenciales:** [**Probar la aplicación en Modo Demo ↗**](https://turnoflex-autobox-v2.vercel.app/demo) *(inicia sesión automáticamente como **Usuario Demo** en una sesión temporal aislada, sin modificar la base de datos).*
+
+[![Vista previa de TurnoFlex · AutoBox V2](docs/img/preview-app.svg)](https://turnoflex-autobox-v2.vercel.app/demo)
 
 Aplicación web para administrar **clientes (particulares y flotas), vehículos, turnos inteligentes, packs prepagos (Pack Flota 10), recepción, operación en taller, coordinación, liquidaciones de mecánicos y auditoría** de una red de talleres mecánicos multisucursal (**AutoBox Norte, Oeste y CABA**). Incluye **Asesor Técnico con IA (Gemini)** en tiempo real y **Modo Demo Multi-Usuario por Código QR** con sesiones aisladas en memoria.
 
